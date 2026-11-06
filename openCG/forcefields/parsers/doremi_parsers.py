@@ -1,0 +1,328 @@
+import numpy as np
+import pandas as pd
+from openCG.utils import helper_functions
+from openCG.lib import _amino_acids, _rna_nucleotides, _rna_beads, _kcal_to_kj, _angstrom_to_nm
+from openCG.utils.shadow_map import find_ca_pairs_from_atomistic_pdb
+import mdtraj
+import sys
+import os
+
+_upPipi_mass_dict = dict(ALA=71.08, ARG=156.20, ASN=114.10, ASP=115.10, CYS=103.10, 
+                        GLN=128.10, GLU=129.10, GLY=57.05, HIS=137.10, ILE=113.20, 
+                        LEU=113.20, LYS=128.20, MET=131.20, PHE=147.20, PRO=97.12, 
+                        SER=87.08, THR=101.10, TRP=186.20, TYR=163.20, VAL=99.07, 
+                        PHO=62.97, SUG=131.11, A=134.12, C=110.09, G=152.13, 
+                        U=111.08,HIP=138.10,HIE=137.10)
+
+_upPipi_charge_dict = dict(ALA=0.0, ARG=1, ASN=0.0, ASP=-1, CYS=0.0, 
+                          GLN=0.0, GLU=-1, GLY=0.0, HIS=0.0, ILE=0.0,
+                          LEU=0.0, LYS=1, MET=0.0, PHE=0.0, PRO=0.0,
+                          SER=0.0, THR=0.0, TRP=0.0, TYR=0.0, VAL=0.0, PHO=-1,
+                          SUG=0.0, A=0.0, C=0.0, G=0.0, U=0.0, HIE=0.0, HIP=1)
+
+class doremiProteinParser(object):
+    """
+    SMOG protein parser.
+    """
+    def __init__(self, atomistic_pdb, ca_pdb, default_parse=True):
+        """
+        Initialize a protein with SMOG model. 
+        
+        Parameters
+        ----------
+        atomistic_pdb : str
+            Path for the atomistic pdb file. 
+        
+        ca_pdb : str
+            path for the CA pdb file. 
+        
+        default_parse : bool
+            Whether to parse with default settings. 
+        
+        """
+        self.atomistic_pdb = atomistic_pdb
+        self.pdb = ca_pdb
+        self.atoms = helper_functions.parse_pdb(ca_pdb)
+        # check if all the atoms are protein CA atoms
+        assert ((self.atoms['resname'].isin(_amino_acids)).all() and self.atoms['name'].eq('CA').all())
+        if default_parse:
+            print('Parse configuration with default settings.')
+            self.parse_mol()
+
+    @classmethod
+    def from_atomistic_pdb(cls, atomistic_pdb, ca_pdb, write_TER=False, default_parse=True):
+        """
+        Initialize an mpipi model protein from atomistic pdb. 
+        
+        Parameters
+        ----------
+        atomistic_pdb : str
+            Path for the input atomistic pdb file. 
+        
+        ca_pdb : str
+            Path for the output CA pdb file. 
+            
+        write_TER : bool
+            Whether to write TER between two chains. 
+        
+        default_parse : bool
+            Whether to parse with default settings. 
+        
+        """
+        helper_functions.atomistic_pdb_to_ca_pdb(atomistic_pdb, ca_pdb, write_TER)
+        return cls(atomistic_pdb, ca_pdb, default_parse)
+    
+    def parse_exclusions(self, exclude12=True, exclude13=True, exclude14=True, exclude_native_pairs=False):
+        """
+        Parse nonbonded exclusions based on bonds, angles, dihedrals, and native pairs.
+        
+        Parameters
+        ----------
+        exclude12 : bool
+            Whether to exclude nonbonded interactions between 1-2 atom pairs. 
+        
+        exclude13 : bool
+            Whether to exclude nonbonded interactions between 1-3 atom pairs. 
+        
+        exclude14 : bool
+            Whether to exclude nonbonded interactions between 1-4 atom pairs. 
+        
+        exclude_native_pairs : bool
+            Whether to exclude nonbonded interactions between native pairs. 
+        
+        """
+        exclusions = []
+        if exclude12 and hasattr(self, 'protein_bonds'):
+            for i, row in self.protein_bonds.iterrows():
+                exclusions.append((int(row['a1']), int(row['a2'])))
+        if exclude13 and hasattr(self, 'protein_angles'):
+            for i, row in self.protein_angles.iterrows():
+                exclusions.append((int(row['a1']), int(row['a3'])))
+        if exclude14 and hasattr(self, 'protein_dihedrals'):
+            for i, row in self.protein_dihedrals.iterrows():
+                exclusions.append((int(row['a1']), int(row['a4'])))
+        if exclude_native_pairs and hasattr(self, 'native_pairs'):
+            for i, row in self.native_pairs.iterrows():
+                exclusions.append((int(row['a1']), int(row['a2'])))
+        exclusions = np.array(sorted(exclusions))
+        if len(exclusions) > 0:
+            self.exclusions = pd.DataFrame(exclusions, columns=['a1', 'a2']).drop_duplicates(ignore_index=True)
+        else:
+            self.exclusions = pd.DataFrame(columns=['a1', 'a2'])
+        # for using with 3SPN2, also set self.protein_exclusions
+        self.protein_exclusions = self.exclusions.copy()
+        
+    def parse_mol(self, get_native_pairs=True, frame=0, radius=0.1, bonded_radius=0.05, cutoff=0.6, box=None, 
+                  use_pbc=False, exclude12=True, exclude13=True, exclude14=True, exclude_native_pairs=False, 
+                  mass_dict=_upPipi_mass_dict, charge_dict=_upPipi_charge_dict, 
+                  bonded_energy_scale=1.0, non_bonded_energy_scale=1.0):
+        """
+        Parse molecule.
+        
+        Parameters
+        ----------
+        get_native_pairs : bool
+            Whether to get native pairs from atomistic pdb with shadow algorithm. 
+        
+        frame : int
+            Frame index to compute native configuration parameters for both CG and atomistic models. 
+            
+        radius : float or int
+            Shadow algorithm radius. 
+        
+        bonded_radius : float or int
+            Shadow algorithm bonded radius. 
+        
+        cutoff : float or int
+            Shadow algorithm cutoff. 
+        
+        box : None or np.ndarray
+        Specify box shape. 
+        Note `use_pbc` = False is only compatible with orthogonal box. 
+        If `use_pbc` = False, then set `box` as None. 
+        If `use_pbc` = True, then `box` = np.array([lx, ly, lz, alpha1, alpha2, alpha3]). 
+        
+        use_pbc : bool
+            Whether to use periodic boundary condition (PBC) for searching native pairs. 
+        
+        exclude12 : bool
+            Whether to exclude nonbonded interactions between 1-2 atom pairs. 
+        
+        exclude13 : bool
+            Whether to exclude nonbonded interactions between 1-3 atom pairs. 
+        
+        exclude14 : bool
+            Whether to exclude nonbonded interactions between 1-4 atom pairs. 
+        
+        exclude_native_pairs : bool
+            Whether to exclude nonbonded interactions between native pairs. 
+        
+        mass_dict : dict
+            Mass dictionary. 
+        
+        charge_dict : dict
+            Charge dictionary. 
+        
+        bonded_energy_scale : float or int
+            Bonded energy additional scale factor. 
+        """
+        # set bonds, angles, and dihedrals
+        bonds, angles, dihedrals = [], [], []
+        n_atoms = len(self.atoms.index)
+        for atom1 in range(n_atoms):
+            chain1 = self.atoms.loc[atom1, 'chainID']
+            if atom1 < n_atoms - 1:
+                atom2 = atom1 + 1
+                chain2 = self.atoms.loc[atom2, 'chainID']
+                if chain1 == chain2:
+                    bonds.append([atom1, atom2])
+            if atom1 < n_atoms - 2:
+                atom3 = atom1 + 2
+                chain3 = self.atoms.loc[atom3, 'chainID']
+                if (chain1 == chain2) and (chain1 == chain3):
+                    angles.append([atom1, atom2, atom3])
+            if atom1 < n_atoms - 3:
+                atom4 = atom1 + 3
+                chain4 = self.atoms.loc[atom4, 'chainID']
+                if (chain1 == chain2) and (chain1 == chain3) and (chain1 == chain4):
+                    dihedrals.append([atom1, atom2, atom3, atom4])
+        bonds, angles, dihedrals = np.array(bonds), np.array(angles), np.array(dihedrals)
+        traj = mdtraj.load_pdb(self.pdb)
+        self.protein_bonds = pd.DataFrame(bonds, columns=['a1', 'a2'])
+        self.protein_bonds['r0'] = mdtraj.compute_distances(traj, bonds, periodic=use_pbc)[frame]
+        self.protein_bonds.loc[:, 'k_bond'] = 20000
+        self.protein_angles = pd.DataFrame(angles, columns=['a1', 'a2', 'a3'])
+        self.protein_angles['theta0'] = mdtraj.compute_angles(traj, angles, periodic=use_pbc)[frame]
+        self.protein_angles.loc[:, 'k_angle'] = 40*bonded_energy_scale
+        self.protein_dihedrals = pd.DataFrame(columns=['a1', 'a2', 'a3', 'a4', 'periodicity', 'phi0', 'k_dihedral'])
+        phi = mdtraj.compute_dihedrals(traj, dihedrals, periodic=use_pbc)[frame]
+        for i in range(dihedrals.shape[0]):
+            row = dihedrals[i].tolist() + [1, phi[i] + np.pi, 1.0*bonded_energy_scale]
+            self.protein_dihedrals.loc[len(self.protein_dihedrals.index)] = row
+            row = dihedrals[i].tolist() + [3, 3*(phi[i] + np.pi), 0.5*bonded_energy_scale]
+            self.protein_dihedrals.loc[len(self.protein_dihedrals.index)] = row
+        # set native pairs
+        if get_native_pairs:
+            print('Get native pairs with shadow algorithm.')
+            self.native_pairs = find_ca_pairs_from_atomistic_pdb(self.atomistic_pdb, frame, radius, bonded_radius, 
+                                                                 cutoff, box, use_pbc)
+            self.native_pairs.loc[:, 'epsilon'] = 1.0*non_bonded_energy_scale
+        # set exclusions
+        self.parse_exclusions(exclude12, exclude13, exclude14, exclude_native_pairs) 
+        # set mass and charge
+        for i, row in self.atoms.iterrows():
+            self.atoms.loc[i, 'mass'] = mass_dict[row['resname']]
+            self.atoms.loc[i, 'charge'] = charge_dict[row['resname']]
+
+
+
+class doremiRNAParser(object):
+    """
+    Mpipi RNA parser.
+    """
+    def __init__(self, cg_pdb, default_parse=True):
+        """
+        Initialize a single strand RNA with Mpipi model. 
+        
+        Parameters
+        ----------
+        cg_pdb : str
+            CG RNA pdb file path. 
+        
+        default_parse : bool
+            Whether to parse with default settings. 
+        
+        """
+        self.pdb = cg_pdb
+        self.traj = mdtraj.load(self.pdb)
+        self.traj = helper_functions.make_cg_3beads_rna(self.traj)   
+        self.atoms = helper_functions.parse_pdb(self.pdb)
+        self.atoms = helper_functions.convert_pdb_to_3bead_RNA(self.atoms)
+        # check if all the atoms are CG nucleotide atoms
+        atom_names = self.atoms['name']
+        assert (self.atoms['resname'].isin(_rna_beads).all() and atom_names.eq('RN').all())
+        # assert (self.atoms['resname'].isin(_rna_nucleotides).all() and atom_names.isin(_rna_beads).all())
+        if default_parse:
+            print('Parse molecule with default settings.')
+            self.parse_mol()
+    
+    # def parse_exclusions(self, exclude12=True, exclude13=True, exclude14=True, exclude_native_pairs=False):
+    #     """
+    #     Parse nonbonded exclusions based on bonds, angles, dihedrals, and native pairs.
+        
+    #     Parameters
+    #     ----------
+    #     exclude12 : bool
+    #         Whether to exclude nonbonded interactions between 1-2 atom pairs. 
+        
+    #     exclude13 : bool
+    #         Whether to exclude nonbonded interactions between 1-3 atom pairs. 
+        
+    #     exclude14 : bool
+    #         Whether to exclude nonbonded interactions between 1-4 atom pairs. 
+        
+    #     exclude_native_pairs : bool
+    #         Whether to exclude nonbonded interactions between native pairs. 
+        
+    #     """
+    #     exclusions = []
+    #     if exclude12 and hasattr(self, 'rna_bonds'):
+    #         for i, row in self.rna_bonds.iterrows():
+    #             exclusions.append((int(row['a1']), int(row['a2'])))
+    #     if exclude13 and hasattr(self, 'rna_angles'):
+    #         for i, row in self.rna_angles.iterrows():
+    #             exclusions.append((int(row['a1']), int(row['a3'])))
+    #     if exclude14 and hasattr(self, 'rna_dihedrals'):
+    #         for i, row in self.rna_dihedrals.iterrows():
+    #             exclusions.append((int(row['a1']), int(row['a4'])))
+    #     exclusions = np.array(sorted(exclusions))
+    #     if len(exclusions) > 0:
+    #         self.exclusions = pd.DataFrame(exclusions, columns=['a1', 'a2']).drop_duplicates(ignore_index=True)
+    #     else:
+    #         self.exclusions = pd.DataFrame(columns=['a1', 'a2'])
+    #     self.rna_exclusions = self.exclusions.copy()
+
+    def parse_mol(self, frame=0, get_stacking_pairs=True, box=None, use_pbc=False, exclude12=True, exclude13=True, exclude14=True,
+                  mass_dict=_upPipi_mass_dict, charge_dict=_upPipi_charge_dict, bonded_energy_scale=1.0, non_bonded_energy_scale=1.0):
+        """
+        Parse molecule. 
+        
+        Parameters
+        ----------
+        exclude12 : bool
+            Whether to exclude nonbonded interactions between 1-2 atom pairs. 
+        
+        mass_dict : dict
+            Mass dictionary. 
+        
+        charge : float or int
+            Nucleotide charge. 
+        
+        """
+        atom_names = self.atoms
+        bonds, angles, dihedrals = helper_functions.find_indices_3beads_rna(atom_names)
+        self.rna_bonds = pd.DataFrame(bonds, columns=['a1', 'a2'])
+        self.rna_bonds['r0'] = mdtraj.compute_distances(self.traj, bonds, periodic=use_pbc)[frame]
+        self.rna_bonds.loc[:, 'k_bond'] = 20000
+        self.rna_angles = pd.DataFrame(angles, columns=['a1', 'a2', 'a3'])
+        self.rna_angles['theta0'] = mdtraj.compute_angles(self.traj, angles, periodic=use_pbc)[frame]
+        self.rna_angles.loc[:, 'k_angle'] =  83.68*bonded_energy_scale 
+        self.rna_dihedrals = pd.DataFrame(columns=['a1', 'a2', 'a3', 'a4', 'periodicity', 'phi0', 'k_dihedral'])
+        phi = mdtraj.compute_dihedrals(self.traj, dihedrals, periodic=use_pbc)[frame]
+        for i in range(dihedrals.shape[0]):
+            if i % 2 == 0:
+                kdi = 3.7656
+            else:
+                kdi = 6.276
+            row = dihedrals[i].tolist() + [1, phi[i] + np.pi, kdi*bonded_energy_scale]
+            self.rna_dihedrals.loc[len(self.rna_dihedrals.index)] = row
+            row = dihedrals[i].tolist() + [3, 3*(phi[i] + np.pi), (kdi/2)*bonded_energy_scale]
+            self.rna_dihedrals.loc[len(self.rna_dihedrals.index)] = row
+        if get_stacking_pairs:
+            self.stacking_pairs = helper_functions.generate_stacking_pairs(self.atoms)
+            self.stacking_pairs.loc[:, 'epsilon'] = 3.7656 
+            self.stacking_pairs.loc[:, 'mu'] = 0.37
+        # self.parse_exclusions(exclude12, exclude13, exclude14) 
+        for i, row in self.atoms.iterrows():
+            self.atoms.loc[i, 'mass'] = mass_dict[row['resname']]
+            self.atoms.loc[i, 'charge'] = charge_dict[row['resname']]

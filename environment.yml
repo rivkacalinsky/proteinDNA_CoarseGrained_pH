@@ -1,0 +1,14 @@
+name: opencg-simulation
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - setuptools<81
+  - openmm=8.0.0
+  - pdbfixer
+  - mdtraj
+  - mdanalysis
+  - scipy
+  - networkx
+  - numpy
+  - pandas

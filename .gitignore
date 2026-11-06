@@ -1,0 +1,13 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+
+# Simulation scratch files and generated outputs
+staging/*
+!staging/.gitkeep
+
+# Common local environment files
+.DS_Store
+.env
+.env.*
+!.env.example
