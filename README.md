@@ -62,3 +62,9 @@ python run.py --help
 ```
 
 The `--help` output lists the simulation arguments. Keep the working directory set to the directory containing the PDB inputs because the script refers to DNA and bound-structure files using relative paths.
+
+## License
+
+This repository is licensed under the MIT License. See the `LICENSE` file for details.
+
+Portions of the code in `openCG/` were adapted from [OpenABC](https://github.com/ZhangGroup-MITChemistry/OpenABC) and are distributed under its MIT License. See `openCG/LICENSE-OpenABC` for attribution and license information.
