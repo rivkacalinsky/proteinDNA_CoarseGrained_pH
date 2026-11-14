@@ -67,4 +67,7 @@ The `--help` output lists the simulation arguments. Keep the working directory s
 
 This repository is licensed under the MIT License. See the `LICENSE` file for details.
 
-Portions of the code in `openCG/` were adapted from [OpenABC](https://github.com/ZhangGroup-MITChemistry/OpenABC) and are distributed under its MIT License. See `openCG/LICENSE-OpenABC` for attribution and license information.
+Portions of the code in `openCG/` were adapted from the following projects and are distributed under their respective MIT Licenses:
+
+- [OpenABC](https://github.com/ZhangGroup-MITChemistry/OpenABC) — see `openCG/LICENSE-OpenABC`.
+- [LAMMPS-3SPN2](https://github.com/depablogroup/LAMMPS-3SPN2) (3SPN.2 coarse-grained DNA model) — see `openCG/LICENSE-LAMMPS-3SPN2`.
