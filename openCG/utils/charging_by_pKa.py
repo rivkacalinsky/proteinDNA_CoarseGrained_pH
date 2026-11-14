@@ -124,7 +124,7 @@ def protonation_decision(proposed_charges, charged_indices, pH, proposed_electro
     # Reference pKa values for titratable residues
     # https://onlinelibrary.wiley.com/doi/10.1110/ps.051840806
     pKa_ref_values = {
-        'H': 6.8,  #6.3  # Histidine
+        'H': 6.3,  #6.3  # Histidine
         'D': 3.9,  # Aspartic acid
         'E': 4.25,  # Glutamic acid
         'K': 10.4, # Lysine

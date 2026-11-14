@@ -1,0 +1,3183 @@
+Job running on cff010 PBS JobID 402433.pbs02 at Thu Oct 29 04:21:27 PM IST 2026
+
+                                 *****************
+                                 * O   R   C   A *
+                                 *****************
+
+                                            #,                                       
+                                            ###                                      
+                                            ####                                     
+                                            #####                                    
+                                            ######                                   
+                                           ########,                                 
+                                     ,,################,,,,,                         
+                               ,,#################################,,                 
+                          ,,##########################################,,             
+                       ,#########################################, ''#####,          
+                    ,#############################################,,   '####,        
+                  ,##################################################,,,,####,       
+                ,###########''''           ''''###############################       
+              ,#####''   ,,,,##########,,,,          '''####'''          '####       
+            ,##' ,,,,###########################,,,                        '##       
+           ' ,,###''''                  '''############,,,                           
+         ,,##''                                '''############,,,,        ,,,,,,###''
+      ,#''                                            '''#######################'''  
+     '                                                          ''''####''''         
+             ,#######,   #######,   ,#######,      ##                                
+            ,#'     '#,  ##    ##  ,#'     '#,    #''#        ,####,    ,#,          
+            ##       ##  ##   ,#'  ##            #'  '#       #'       ,# #          
+            ##       ##  #######   ##           ,######,      #####,      #          
+            '#,     ,#'  ##    ##  '#,     ,#' ,#      #,     #,   #      #          
+             '#######'   ##     ##  '#######'  #'      '#     '####' #    #          
+
+
+
+                #########################################################
+                #                        -***-                          #
+                #          Department of theory and spectroscopy        #
+                #                                                       #
+                #                      Frank Neese                      #
+                #                                                       #
+                #     Directorship, Architecture, Infrastructure        #
+                #                    SHARK, DRIVERS                     #
+                #        Core code/Algorithms in most modules           #
+                #                                                       #
+                #        Max Planck Institute fuer Kohlenforschung      #
+                #                Kaiser Wilhelm Platz 1                 #
+                #                 D-45470 Muelheim/Ruhr                 #
+                #                      Germany                          #
+                #                                                       #
+                #                  All rights reserved                  #
+                #                        -***-                          #
+                #########################################################
+
+
+                         Program Version 6.1.1  -  RELEASE   -
+                                (GIT: $487d211c$)
+                          ($2025-11-21 10:33:24 +0100$)
+
+
+ With contributions from (in alphabetic order):
+[Max-Planck-Institut fuer Kohlenforschung]                               
+  Daniel Aravena         : Magnetic Suceptibility                        
+  Michael Atanasov       : Ab Initio Ligand Field Theory (pilot matlab implementation)
+  Alexander A. Auer      : GIAO ZORA, VPT2 properties, NMR spectrum      
+  Ute Becker             : All parallelization in ORCA, NUMFREQ, NUMCALC 
+  Giovanni Bistoni       : ED, misc. LED, open-shell LED, HFLD           
+  Dmytro Bykov           : pre 5.0 version of the SCF Hessian            
+  Marcos Casanova-Páez   : Triplet and SCS-CIS(D). UHF-(DLPNO)-IP/EA/STEOM-CCSD. UHF-CVS-IP/STEOM-CCSD   
+  Vijay G. Chilkuri      : MRCI spin determinant printing, contributions to CSF-ICE 
+  Pauline Colinet        : FMM embedding                                 
+  Dipayan Datta          : RHF DLPNO-CCSD density                        
+  Achintya Kumar Dutta   : EOM-CC, STEOM-CC                              
+  Nicolas Foglia         : Exact transition moments, OPA infrastructure, MCD improvements    
+  Dmitry Ganyushin       : Spin-Orbit,Spin-Spin,Magnetic field MRCI      
+  Miquel Garcia-Rates    : C-PCM and meta-GGA Hessian, CCSD/C-PCM, Gaussian charge scheme 
+  Tiago L. C. Gouveia    : GS-ROHF, GS-ROCIS                             
+  Yang Guo               : DLPNO-NEVPT2, F12-NEVPT2, CIM, IAO-localization        
+  Andreas Hansen         : Spin unrestricted coupled pair/coupled cluster methods 
+  Ingolf Harden          : AUTO-CI MPn and infrastructure                
+  Benjamin Helmich-Paris : MC-RPA, TRAH-(SCF,CASSCF), AVAS, COSX integrals, SCF dyn. polar., MC-PDFT, srDFT 
+  Lee Huntington         : MR-EOM, pCC                                   
+  Robert Izsak           : Overlap fitted RIJCOSX, COSX-SCS-MP3, EOM     
+  Riya Kayal             : Wick's Theorem for AUTO-CI, AUTO-CI UHF-CCSDT 
+  Emily Kempfer          : AUTO-CI RHF CISDT and CCSDT, approximate NEVPT4
+  Christian Kollmar      : KDIIS, OOCD, Brueckner-CCSD(T), CCSD density, CASPT2, CASPT2-K, improved NEVPT2 
+  Axel Koslowski         : Symmetry handling                             
+  Simone Kossmann        : meta-GGA functionals, TD-DFT gradient, OOMP2, (MP2 Hessian; deprecated post 5.0) 
+  Lucas Lang             : DCDCAS, Hyperfine gauge corrections, ICE-SOC+SSC
+  Marvin Lechner         : AUTO-CI (C++ implementation), FIC-MRCC        
+  Spencer Leger          : CASSCF response                               
+  Dagmar Lenk            : GEPOL surface, SMD, ORCA-2-JSON               
+  Dimitrios Liakos       : Extrapolation schemes; Compound Job, Property file
+  Dimitrios Manganas     : Further ROCIS development; embedding schemes. LFT, Crystal Embedding 
+  Dimitrios Pantazis     : SARC Basis sets                               
+  Anastasios Papadopoulos: AUTO-CI, single reference methods and gradients 
+  Taras Petrenko         : pre 6.0 DFT Hessian and TD-DFT gradient,  ECA, NRVS 
+  Petra Pikulova         : Analytic Raman intensities                    
+  Peter Pinski           : DLPNO-MP2, DLPNO-MP2 Gradient                 
+  Shashank Vittal Rao    : ES-AILFT, MagRelax                            
+  Christoph Reimann      : Effective Core Potentials                     
+  Marius Retegan         : Local ZFS, SOC                                
+  Christoph Riplinger    : Optimizer, TS searches, QM/MM, DLPNO-CCSD(T), (RO)-DLPNO pert. Triples 
+  Michael Roemelt        : Original ROCIS implementation, recursive CI coupling coefficients
+  Masaaki Saitow         : Open-shell DLPNO-CCSD energy and density      
+  Barbara Sandhoefer     : DKH picture change effects                    
+  Yorick L. A. Schmerwitz: GMF and freeze-and-release deltaSCF, NEB S-IDPP initial path                    
+  Kantharuban Sivalingam : CASSCF convergence/infrastructure, NEVPT2, NEVPT3, NEVPT4(SD), FIC-MRCI and CEPA variants
+  Bernardo de Souza      : ESD, SOC TD-DFT                               
+  Georgi L. Stoychev     : AutoAux, RI-MP2 NMR, DLPNO-MP2 response, X2C  
+  Van Anh Tran           : RI-MP2 g-tensors                              
+  Willem Van den Heuvel  : Paramagnetic NMR                              
+  Zikuan Wang            : NOTCH, Electric field optimization            
+  Frank Wennmohs         : Technical directorship and infrastructure     
+  Hang Xu                : AUTO-CI-Response properties                   
+                                                                         
+[FACCTs GmbH]                                                            
+  Markus Bursch, Nicolas Foglia, Miquel Garcia-Rates, Ingolf Harden, Hagen Neugebauer, Anastasios Papadopoulos, 
+  Christoph Riplinger, Bernardo de Souza, Georgi L. Stoychev                                                    
+                                                                 
+  APM, various basis sets, CI-OPT, improved COSX, DLPNO-Multilevel,           
+  DOCKER, DRACO, updates on ESD, Fragmentator, GOAT, IRC, LR-CPCM, L-BFGS, MBIS, meta-GGA TD-DFT gradient, ML-optimized integration grids, 
+  MM, NACMEs, nearIR, NEB, NEB-TS, NL-DFT gradient (VV10), 2- and 3-layer-ONIOM, interface openCOSMO-RS, QMMM,   
+  Crystal-QMMM, RESP, rigid body optimization, SF, symmetry and pop. for TD-DFT, various functionals, SOLVATOR                                   
+                                                                         
+[Other institutions]                                                     
+  V. Asgeirsson          : NEB                                           
+  Christoph Bannwarth    : sTDA-DFT, sTD-DFT, PBEh-3c, B97-3c, D3        
+  Giovanni Bistoni       : ETS/NOCV, ADLD/ADEX, COVALED                  
+  Martin Brehm           : Molecular dynamics                            
+  Ronald Cardenas        : ETS/NOCV                                      
+  Martina Colucci        : COVALED                                       
+  Sebastian Ehlert       : rSCAN, r2SCAN, r2SCAN-3c, D4, dhf basis sets  
+  Marvin Friede          : D4 for Fr, Ra, Ac-Lr                          
+  Lars Goerigk           : TD-DFT with DH, B97 family of functionals     
+  Stefan Grimme          : VdW corrections, initial TS optimization, DFT functionals, gCP, sTDA/sTD-DF 
+  Waldemar Hujo          : DFT-NL                                        
+  H. Jonsson             : NEB                                           
+  Holger Kruse           : gCP                                           
+  Marcel Mueller         : wB97X-3c, vDZP basis set                      
+  Hagen Neugebauer       : wr2SCAN, Native XTB                           
+  Gianluca Regni         : ADLD/ADEX                                     
+  Tobias Risthaus        : pre 6.0 range-separated hybrid DFT and stability analysis
+  Lukas Wittmann         : regularized MP2, r2SCAN double-hybrids, wr2SCAN        
+                                                                         
+We gratefully acknowledge several colleagues who have allowed us to      
+interface, adapt or use parts of their codes:                            
+  Ed Valeev, F. Pavosevic, A. Kumar             : LibInt (2-el integral package), F12 methods 
+  Garnet Chan, S. Sharma, J. Yang, R. Olivares  : DMRG                   
+  Ulf Ekstrom                                   : XCFun DFT Library      
+  Mihaly Kallay                                 : mrcc  (arbitrary order and MRCC methods)
+  Frank Weinhold                                : gennbo (NPA and NBO analysis)           
+  Simon Mueller                                 : openCOSMO-RS                            
+  Christopher J. Cramer and Donald G. Truhlar   : smd solvation model                     
+  S Lehtola, MJT Oliveira, MAL Marques          : LibXC Library                           
+  Liviu Ungur et al                             : ANISO software                          
+
+
+ Your calculation uses the libint2 library for the computation of 2-el integrals
+ For citations please refer to: http://libint.valeyev.net
+
+ Your ORCA version has been built with support for libXC version: 7.0.0
+ For citations please refer to: https://libxc.gitlab.io
+
+ This ORCA versions uses:
+   CBLAS   interface :  Fast vector & matrix operations
+   LAPACKE interface :  Fast linear algebra routines
+   SCALAPACK package :  Parallel linear algebra routines
+   Shared memory     :  Shared parallel matrices
+   BLAS/LAPACK       :  OpenBLAS 0.3.29  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX SINGLE_THREADED
+        Core in use  :  SkylakeX
+   Copyright (c) 2011-2014, The OpenBLAS Project
+
+
+  ***********************************
+  * Starting time: Thu Oct 29 16:21:27 2026
+  * Host name:     cff010
+  * Process ID:    4135096
+  * Working dir.:  /scratch/rivkac/402433.pbs02
+  ***********************************
+
+NOTE: MaxCore=2500 MB was set to SCF,MP2,MDCI,CIPSI,MRCI,RASCI and CIS
+      => If you want to overwrite this, your respective input block should be placed after the MaxCore statement
+Your calculation utilizes the geometrical counterpoise correction gCP
+Please cite in your paper:
+H.Kruse, S. Grimme J.Chem.Phys., 136, (2012), 154101 
+   
+
+Your calculation utilizes the atom-pairwise dispersion correction
+based on EEQ partial charges (D4)
+
+
+================================================================================
+
+----- Orbital basis set information -----
+Your calculation utilizes the basis: def2-mTZVPP
+   Stefan Grimme, Andreas Hansen, Sebastian Ehlert, and Jan-Michael Mewes 
+   J. Chem. Phys. 154, 064103 (2021). DOI: 10.1063/5.0040021
+
+----- AuxJ basis set information -----
+Your calculation utilizes the basis: def2-mTZVPP/J
+   Stefan Grimme, Andreas Hansen, Sebastian Ehlert, and Jan-Michael Mewes 
+   J. Chem. Phys. 154, 000000 (2021). DOI: 10.1063/5.0040021
+
+================================================================================
+                                        WARNINGS
+                       Please study these warnings very carefully!
+================================================================================
+
+
+
+WARNING: SCAN, rSCAN, or r2SCAN functional requested.
+  ===> : libXC variant has now been activated.
+
+
+
+================================================================================
+                                       INPUT FILE
+================================================================================
+NAME = cp_Protein_vs_DNA_B_own_r2scan3c.inp
+|  1> ! r2SCAN-3c TightSCF NoAutoStart CPCM(Water)
+|  2> %pal nprocs 8 end
+|  3> %maxcore 2500
+|  4> %scf MaxIter 350 end
+|  5> * xyz -2 1
+|  6> P -10.979000000 12.931000000 22.923000000
+|  7> C -8.376000000 12.642000000 22.851999000
+|  8> O -9.649000000 12.256000000 22.347000000
+|  9> C -7.298000000 11.689000000 22.370001000
+| 10> O -7.606000000 10.337000000 22.813000000
+| 11> C -7.144000000 11.610000000 20.847000000
+| 12> O -5.768000000 11.581000000 20.502001000
+| 13> C -7.829000000 10.293000000 20.502001000
+| 14> C -7.477000000 9.461000000 21.719000000
+| 15> N -7.788000000 4.430000000 22.371000000
+| 16> C -6.672000000 5.224000000 22.239000000
+| 17> N -5.486000000 4.599000000 22.282000000
+| 18> N -6.715000000 6.539000000 22.075001000
+| 19> C -7.987000000 7.004000000 22.052999000
+| 20> C -9.160000000 6.296000000 22.177000000
+| 21> C -9.103000000 4.893000000 22.351999000
+| 22> O -10.043000000 4.097000000 22.480000000
+| 23> N -10.258000000 7.144000000 22.103001000
+| 24> C -9.735000000 8.327000000 21.938999000
+| 25> N -8.362000000 8.318000000 21.906000000
+| 26> O -10.847000000 14.401000000 22.834000000
+| 27> O -12.132000000 12.248000000 22.295000000
+| 28> H -8.123235000 13.655105000 22.510824000
+| 29> H -6.348152000 12.009931000 22.820135000
+| 30> H -7.628930000 12.467521000 20.369418000
+| 31> H -7.499249000 9.870706000 19.554932000
+| 32> H -8.911655000 10.449535000 20.467862000
+| 33> H -6.458632000 9.048018000 21.650094000
+| 34> H -7.674977000 3.428648000 22.481375000
+| 35> H -4.676585000 5.130501000 22.000060000
+| 36> H -5.426438000 3.597324000 22.184625000
+| 37> H -10.294950000 9.251367000 21.853883000
+| 38> H -8.385629000 12.629782000 23.951037000
+| 39> P -5.300000000 11.824000000 18.983000000
+| 40> C -3.234000000 10.380000000 19.684000000
+| 41> O -4.246000000 10.655000000 18.722000000
+| 42> C -2.531000000 9.073000000 19.363001000
+| 43> O -3.382000000 7.960000000 19.737000000
+| 44> C -2.187000000 8.874000000 17.889999000
+| 45> O -0.925000000 8.242000000 17.766001000
+| 46> C -3.317000000 7.983000000 17.378000000
+| 47> C -3.666000000 7.156000000 18.611000000
+| 48> N -7.021000000 3.338000000 18.951000000
+| 49> C -5.647000000 3.287000000 18.924999000
+| 50> N -5.097000000 2.068000000 18.997000000
+| 51> N -4.867000000 4.356000000 18.833000000
+| 52> C -5.587000000 5.501000000 18.768999000
+| 53> C -6.956000000 5.654000000 18.789000000
+| 54> C -7.776000000 4.506000000 18.888000000
+| 55> O -9.012000000 4.446000000 18.920000000
+| 56> N -7.303000000 6.996000000 18.702999000
+| 57> C -6.159000000 7.618000000 18.635000000
+| 58> N -5.075000000 6.775000000 18.667999000
+| 59> O -4.567575000 13.155775000 18.981435000
+| 60> O -6.421583000 11.595018000 17.999106000
+| 61> H -2.488878000 11.189215000 19.678235000
+| 62> H -1.619843000 9.027505000 19.974474000
+| 63> H -2.179959000 9.841448000 17.367677000
+| 64> H -0.745870000 8.129492000 16.823885000
+| 65> H -3.008683000 7.362611000 16.532764000
+| 66> H -4.171613000 8.594936000 17.073572000
+| 67> H -3.100021000 6.215889000 18.653289000
+| 68> H -7.549852000 2.476496000 19.029866000
+| 69> H -4.098124000 2.009032000 19.117098000
+| 70> H -5.643268000 1.259231000 19.246174000
+| 71> H -3.664801000 10.304597000 20.689750000
+| 72> H -6.024414000 8.690253000 18.549325000
+| 73> O -11.240488000 12.727576000 24.478102000
+| 74> H -11.497840000 11.823088000 24.707085000
+| 75> *
+| 76> 
+| 77>                          ****END OF INPUT****
+================================================================================
+
+                       ****************************
+                       * Single Point Calculation *
+                       ****************************
+
+---------------------------------
+CARTESIAN COORDINATES (ANGSTROEM)
+---------------------------------
+  P    -10.979000   12.931000   22.923000
+  C     -8.376000   12.642000   22.851999
+  O     -9.649000   12.256000   22.347000
+  C     -7.298000   11.689000   22.370001
+  O     -7.606000   10.337000   22.813000
+  C     -7.144000   11.610000   20.847000
+  O     -5.768000   11.581000   20.502001
+  C     -7.829000   10.293000   20.502001
+  C     -7.477000    9.461000   21.719000
+  N     -7.788000    4.430000   22.371000
+  C     -6.672000    5.224000   22.239000
+  N     -5.486000    4.599000   22.282000
+  N     -6.715000    6.539000   22.075001
+  C     -7.987000    7.004000   22.052999
+  C     -9.160000    6.296000   22.177000
+  C     -9.103000    4.893000   22.351999
+  O    -10.043000    4.097000   22.480000
+  N    -10.258000    7.144000   22.103001
+  C     -9.735000    8.327000   21.938999
+  N     -8.362000    8.318000   21.906000
+  O    -10.847000   14.401000   22.834000
+  O    -12.132000   12.248000   22.295000
+  H     -8.123235   13.655105   22.510824
+  H     -6.348152   12.009931   22.820135
+  H     -7.628930   12.467521   20.369418
+  H     -7.499249    9.870706   19.554932
+  H     -8.911655   10.449535   20.467862
+  H     -6.458632    9.048018   21.650094
+  H     -7.674977    3.428648   22.481375
+  H     -4.676585    5.130501   22.000060
+  H     -5.426438    3.597324   22.184625
+  H    -10.294950    9.251367   21.853883
+  H     -8.385629   12.629782   23.951037
+  P     -5.300000   11.824000   18.983000
+  C     -3.234000   10.380000   19.684000
+  O     -4.246000   10.655000   18.722000
+  C     -2.531000    9.073000   19.363001
+  O     -3.382000    7.960000   19.737000
+  C     -2.187000    8.874000   17.889999
+  O     -0.925000    8.242000   17.766001
+  C     -3.317000    7.983000   17.378000
+  C     -3.666000    7.156000   18.611000
+  N     -7.021000    3.338000   18.951000
+  C     -5.647000    3.287000   18.924999
+  N     -5.097000    2.068000   18.997000
+  N     -4.867000    4.356000   18.833000
+  C     -5.587000    5.501000   18.768999
+  C     -6.956000    5.654000   18.789000
+  C     -7.776000    4.506000   18.888000
+  O     -9.012000    4.446000   18.920000
+  N     -7.303000    6.996000   18.702999
+  C     -6.159000    7.618000   18.635000
+  N     -5.075000    6.775000   18.667999
+  O     -4.567575   13.155775   18.981435
+  O     -6.421583   11.595018   17.999106
+  H     -2.488878   11.189215   19.678235
+  H     -1.619843    9.027505   19.974474
+  H     -2.179959    9.841448   17.367677
+  H     -0.745870    8.129492   16.823885
+  H     -3.008683    7.362611   16.532764
+  H     -4.171613    8.594936   17.073572
+  H     -3.100021    6.215889   18.653289
+  H     -7.549852    2.476496   19.029866
+  H     -4.098124    2.009032   19.117098
+  H     -5.643268    1.259231   19.246174
+  H     -3.664801   10.304597   20.689750
+  H     -6.024414    8.690253   18.549325
+  O    -11.240488   12.727576   24.478102
+  H    -11.497840   11.823088   24.707085
+
+----------------------------
+CARTESIAN COORDINATES (A.U.)
+----------------------------
+  NO LB      ZA    FRAG     MASS         X           Y           Z
+   0 P    15.0000    0    30.974  -20.747303   24.436049   43.318192
+   1 C     6.0000    0    12.011  -15.828346   23.889918   43.184020
+   2 O     8.0000    0    15.999  -18.233967   23.160483   42.229710
+   3 C     6.0000    0    12.011  -13.791221   22.089009   42.273176
+   4 O     8.0000    0    15.999  -14.373257   19.534099   43.110322
+   5 C     6.0000    0    12.011  -13.500204   21.939720   39.395121
+   6 O     8.0000    0    15.999  -10.899940   21.884918   38.743167
+   7 C     6.0000    0    12.011  -14.794666   19.450951   38.743167
+   8 C     6.0000    0    12.011  -14.129482   17.878699   41.042962
+   9 N     7.0000    0    14.007  -14.717187    8.371487   42.275063
+  10 C     6.0000    0    12.011  -12.608253    9.871929   42.025619
+  11 N     7.0000    0    14.007  -10.367038    8.690850   42.106878
+  12 N     7.0000    0    14.007  -12.689511   12.356919   41.715706
+  13 C     6.0000    0    12.011  -15.093243   13.235642   41.674129
+  14 C     6.0000    0    12.011  -17.309891   11.897716   41.908456
+  15 C     6.0000    0    12.011  -17.202177    9.246430   42.239157
+  16 O     8.0000    0    15.999  -18.978520    7.742208   42.481043
+  17 N     7.0000    0    14.007  -19.384811   13.500204   41.768619
+  18 C     6.0000    0    12.011  -18.396484   15.735750   41.458700
+  19 N     7.0000    0    14.007  -15.801890   15.718742   41.396341
+  20 O     8.0000    0    15.999  -20.497859   27.213946   43.150007
+  21 O     8.0000    0    15.999  -22.926157   23.145366   42.131444
+  22 H     1.0000    0     1.008  -15.350689   25.804409   42.539292
+  23 H     1.0000    0     1.008  -11.996269   22.695480   43.123805
+  24 H     1.0000    0     1.008  -14.416588   23.560200   38.492622
+  25 H     1.0000    0     1.008  -14.171527   18.652931   36.953466
+  26 H     1.0000    0     1.008  -16.840587   19.746759   38.678654
+  27 H     1.0000    0     1.008  -12.205046   17.098276   40.912748
+  28 H     1.0000    0     1.008  -14.503605    6.479206   42.483642
+  29 H     1.0000    0     1.008   -8.837465    9.695242   41.574088
+  30 H     1.0000    0     1.008  -10.254482    6.797957   41.922866
+  31 H     1.0000    0     1.008  -19.454636   17.482550   41.297854
+  32 H     1.0000    0     1.008  -15.846542   23.866829   45.260901
+  33 P    15.0000    0    30.974  -10.015549   22.344122   35.872671
+  34 C     6.0000    0    12.011   -6.111374   19.615357   37.197369
+  35 O     8.0000    0    15.999   -8.023777   20.135032   35.379453
+  36 C     6.0000    0    12.011   -4.782897   17.145485   36.590769
+  37 O     8.0000    0    15.999   -6.391054   15.042220   37.297525
+  38 C     6.0000    0    12.011   -4.132831   16.769430   33.807199
+  39 O     8.0000    0    15.999   -1.747997   15.575123   33.572876
+  40 C     6.0000    0    12.011   -6.268222   15.085684   32.839661
+  41 C     6.0000    0    12.011   -6.927736   13.522880   35.169693
+  42 N     7.0000    0    14.007  -13.267767    6.307906   35.812200
+  43 C     6.0000    0    12.011  -10.671283    6.211530   35.763065
+  44 N     7.0000    0    14.007   -9.631934    3.907954   35.899127
+  45 N     7.0000    0    14.007   -9.197297    8.231647   35.589212
+  46 C     6.0000    0    12.011  -10.557900   10.395383   35.468268
+  47 C     6.0000    0    12.011  -13.144935   10.684512   35.506064
+  48 C     6.0000    0    12.011  -14.694510    8.515106   35.693147
+  49 O     8.0000    0    15.999  -17.030212    8.401722   35.753618
+  50 N     7.0000    0    14.007  -13.800670   13.220524   35.343546
+  51 C     6.0000    0    12.011  -11.638823   14.395934   35.215047
+  52 N     7.0000    0    14.007   -9.590360   12.802895   35.277406
+  53 O     8.0000    0    15.999   -8.631466   24.860812   35.869714
+  54 O     8.0000    0    15.999  -12.135033   21.911409   34.013381
+  55 H     1.0000    0     1.008   -4.703298   21.144552   37.186475
+  56 H     1.0000    0     1.008   -3.061060   17.059512   37.746286
+  57 H     1.0000    0     1.008   -4.119525   18.597641   32.820153
+  58 H     1.0000    0     1.008   -1.409490   15.362513   31.792535
+  59 H     1.0000    0     1.008   -5.685587   13.913318   31.242396
+  60 H     1.0000    0     1.008   -7.883206   16.242075   32.264375
+  61 H     1.0000    0     1.008   -5.858191   11.746328   35.249608
+  62 H     1.0000    0     1.008  -14.267153    4.679899   35.961235
+  63 H     1.0000    0     1.008   -7.744332    3.796520   36.126080
+  64 H     1.0000    0     1.008  -10.664231    2.379602   36.369998
+  65 H     1.0000    0     1.008   -6.925470   19.472866   39.097961
+  66 H     1.0000    0     1.008  -11.384493   16.422198   35.053144
+  67 O     8.0000    0    15.999  -21.241444   24.051633   46.256909
+  68 H     1.0000    0     1.008  -21.727769   22.342398   46.689624
+
+--------------------------------
+INTERNAL COORDINATES (ANGSTROEM)
+--------------------------------
+ P      0   0   0     0.000000000000     0.00000000     0.00000000
+ C      1   0   0     2.619956324445     0.00000000     0.00000000
+ O      2   1   0     1.422866469491    31.86006846     0.00000000
+ C      2   1   3     1.517437007590   141.60016213   342.76700313
+ O      4   2   1     1.455684070807   109.65302294   310.45937460
+ C      4   2   1     1.532804307797   114.79361190    69.63734232
+ O      6   4   2     1.418887349299   109.88165780   138.19682716
+ C      6   4   2     1.524053250382   102.96184774   256.85104430
+ C      5   4   2     1.407427795661   108.79204552   131.82809569
+ N      9   5   4     5.082596383739   120.71525663   172.42891695
+ C     10   9   5     1.375978197502    50.71928284   260.21228791
+ N     11  10   9     1.341294151184   116.43588095   180.21738543
+ N     11  10   9     1.325884486673   123.90856313     0.15645617
+ C     13  11  10     1.354508430392   111.89733343     0.00000000
+ C     14  13  11     1.375706817604   128.50431881     0.07653688
+ C     10   9   5     1.394257880738    74.17246844    80.02785556
+ O     16  10   9     1.238386149794   120.06918763   179.87588900
+ N     15  14  13     1.389310567152   110.78986016   179.92653264
+ C     18  15  14     1.303807752701   104.09293086     0.00000000
+ N     19  18  15     1.373425984173   113.45850597   359.70784005
+ O      1   2   3     1.478595617469    91.10808865   229.22900223
+ O      1   2   3     1.479960134598   135.36742283     6.57278314
+ H      2   1   3     1.098486352612    97.77581054   116.20174012
+ H      4   2   1     1.099012533059   107.48715714   191.82084128
+ H      6   4   2     1.094798582875   110.39969236    16.88778880
+ H      8   6   4     1.088121149136   113.34006608   202.54613463
+ H      8   6   4     1.094445305427   109.15245819    80.66305225
+ H      9   5   4     1.101079267167   111.52232387    91.00458007
+ H     10   9   5     1.013736981203   170.03060038   255.47235320
+ H     12  11  10     1.008531664761   117.07249843   167.77342763
+ H     12  11  10     1.008158882044   120.80479909    14.63720186
+ H     19  18  15     1.084086291143   125.19399517   180.92268386
+ H      2   1   3     1.099148089481    88.01860823   224.94268021
+ P      7   6   4     1.607929425690   120.58867256   193.53550757
+ C     34   7   6     2.616274641547    83.87543175   206.46590549
+ O     35  34   7     1.423099785679    31.86078903   134.85994870
+ C     35  34   7     1.518386761665   141.63368823   117.82205038
+ O     37  35  34     1.450119047527   109.53851039   293.46470908
+ C     37  35  34     1.525670964528   114.88372316    53.03811360
+ O     39  37  35     1.416842794386   110.09091652   141.88651765
+ C     39  37  35     1.527391232134   103.46884078   261.36444773
+ C     38  37  35     1.412426281262   110.44395867   120.53197112
+ N     29  10  11     3.591580517969    86.45731380   283.09586235
+ C     43  29  10     1.375192005504   101.62172186    99.32545150
+ N     44  43  29     1.339270377482   116.29891736    87.10511887
+ N     44  43  29     1.326508505816   123.98148331   267.01426701
+ C     46  44  43     1.354075746774   111.84276928     0.04738739
+ C     47  46  44     1.377668334542   128.43347927     0.00000000
+ C     43  29  10     1.392198980031    85.67348233   334.56276075
+ O     49  43  29     1.237869136864   119.97711944   281.23604189
+ N     48  47  46     1.388801343606   110.77501680   179.99303763
+ C     51  48  47     1.303933995262   104.17962075   359.94957804
+ N     52  51  48     1.373606178641   113.47593039     0.10650218
+ O     34   7   6     1.519892588466   105.88171794   112.01840992
+ O     34   7   6     1.509446450010   112.12203707   340.26361941
+ H     35  34   7     1.100031338796    97.32377280   250.64278648
+ H     37  35  34     1.098260489776   107.58182897   176.13186369
+ H     39  37  35     1.099465997687   110.20254921    20.13197463
+ H     40  39  37     0.965571418601   107.61434991   179.68630096
+ H     41  39  37     1.092870431252   112.43825177   207.75371010
+ H     41  39  37     1.094305923885   110.17084204    86.18405788
+ H     42  38  37     1.098148114001   110.66981298   105.97256830
+ H     43  29  10     1.013949419782    81.37406266   217.74342435
+ H     45  44  43     1.007796615396   117.82031341   188.85086215
+ H     45  44  43     1.007275387102   121.42654825   347.81853465
+ H     35  34   7     1.096726117365    88.47979096   359.35427715
+ H     52  51  48     1.084057236971   125.79365474   179.47494316
+ O      1   2   3     1.589999851674   100.12440842   127.25802153
+ H     68   1   2     0.967864560947   113.24626583   263.77217152
+
+---------------------------
+INTERNAL COORDINATES (A.U.)
+---------------------------
+ P      0   0   0     0.000000000000     0.00000000     0.00000000
+ C      1   0   0     4.950999936037     0.00000000     0.00000000
+ O      2   1   0     2.688827952477    31.86006846     0.00000000
+ C      2   1   3     2.867540369822   141.60016213   342.76700313
+ O      4   2   1     2.750844231337   109.65302294   310.45937460
+ C      4   2   1     2.896580358631   114.79361190    69.63734232
+ O      6   4   2     2.681308505061   109.88165780   138.19682716
+ C      6   4   2     2.880043256735   102.96184774   256.85104430
+ C      5   4   2     2.659653087068   108.79204552   131.82809569
+ N      9   5   4     9.604715214526   120.71525663   172.42891695
+ C     10   9   5     2.600221959525    50.71928284   260.21228791
+ N     11  10   9     2.534678610768   116.43588095   180.21738543
+ N     11  10   9     2.505558565027   123.90856313     0.15645617
+ C     13  11  10     2.559649979529   111.89733343     0.00000000
+ C     14  13  11     2.599709125839   128.50431881     0.07653688
+ C     10   9   5     2.634765554657    74.17246844    80.02785556
+ O     16  10   9     2.340210671151   120.06918763   179.87588900
+ N     15  14  13     2.625416486881   110.78986016   179.92653264
+ C     18  15  14     2.463839583889   104.09293086     0.00000000
+ N     19  18  15     2.595398975298   113.45850597   359.70784005
+ O      1   2   3     2.794140779834    91.10808865   229.22900223
+ O      1   2   3     2.796719343512   135.36742283     6.57278314
+ H      2   1   3     2.075838368287    97.77581054   116.20174012
+ H      4   2   1     2.076832705229   107.48715714   191.82084128
+ H      6   4   2     2.068869493439   110.39969236    16.88778880
+ H      8   6   4     2.056250972396   113.34006608   202.54613463
+ H      8   6   4     2.068201895813   109.15245819    80.66305225
+ H      9   5   4     2.080738266683   111.52232387    91.00458007
+ H     10   9   5     1.915685266301   170.03060038   255.47235320
+ H     12  11  10     1.905848643786   117.07249843   167.77342763
+ H     12  11  10     1.905144186544   120.80479909    14.63720186
+ H     19  18  15     2.048626195799   125.19399517   180.92268386
+ H      2   1   3     2.077088869741    88.01860823   224.94268021
+ P      7   6   4     3.038546257228   120.58867256   193.53550757
+ C     34   7   6     4.944042563646    83.87543175   206.46590549
+ O     35  34   7     2.689268856176    31.86078903   134.85994870
+ C     35  34   7     2.869335144919   141.63368823   117.82205038
+ O     37  35  34     2.740327861409   109.53851039   293.46470908
+ C     37  35  34     2.883100293434   114.88372316    53.03811360
+ O     39  37  35     2.677444856210   110.09091652   141.88651765
+ C     39  37  35     2.886351128087   103.46884078   261.36444773
+ C     38  37  35     2.669098855938   110.44395867   120.53197112
+ N     29  10  11     6.787103566889    86.45731380   283.09586235
+ C     43  29  10     2.598736271960   101.62172186    99.32545150
+ N     44  43  29     2.530854232714   116.29891736    87.10511887
+ N     44  43  29     2.506737790308   123.98148331   267.01426701
+ C     46  44  43     2.558832325987   111.84276928     0.04738739
+ C     47  46  44     2.603415855661   128.43347927     0.00000000
+ C     43  29  10     2.630874796184    85.67348233   334.56276075
+ O     49  43  29     2.339233658306   119.97711944   281.23604189
+ N     48  47  46     2.624454193837   110.77501680   179.99303763
+ C     51  48  47     2.464078147756   104.17962075   359.94957804
+ N     52  51  48     2.595739493494   113.47593039     0.10650218
+ O     34   7   6     2.872180745178   105.88171794   112.01840992
+ O     34   7   6     2.852440404339   112.12203707   340.26361941
+ H     35  34   7     2.078757969056    97.32377280   250.64278648
+ H     37  35  34     2.075411549383   107.58182897   176.13186369
+ H     39  37  35     2.077689629186   110.20254921    20.13197463
+ H     40  39  37     1.824665543899   107.61434991   179.68630096
+ H     41  39  37     2.065225814928   112.43825177   207.75371010
+ H     41  39  37     2.067938502870   110.17084204    86.18405788
+ H     42  38  37     2.075199189943   110.66981298   105.97256830
+ H     43  29  10     1.916086717036    81.37406266   217.74342435
+ H     45  44  43     1.904459601792   117.82031341   188.85086215
+ H     45  44  43     1.903474623062   121.42654825   347.81853465
+ H     35  34   7     2.072512005738    88.47979096   359.35427715
+ H     52  51  48     2.048571291371   125.79365474   179.47494316
+ O      1   2   3     3.004664272640   100.12440842   127.25802153
+ H     68   1   2     1.828998954918   113.24626583   263.77217152
+
+---------------------
+BASIS SET INFORMATION
+---------------------
+There are 5 groups of distinct atoms
+
+ Group   1 Type P   : 14s9p2d contracted to 5s4p2d pattern {73211/6111/11}
+ Group   2 Type C   : 11s6p1d contracted to 5s3p1d pattern {62111/411/1}
+ Group   3 Type O   : 11s6p2d contracted to 5s3p2d pattern {62111/411/11}
+ Group   4 Type N   : 11s6p2d contracted to 5s3p2d pattern {62111/411/11}
+ Group   5 Type H   : 4s1p contracted to 2s1p pattern {31/1}
+
+Atom   0P    basis set group =>   1
+Atom   1C    basis set group =>   2
+Atom   2O    basis set group =>   3
+Atom   3C    basis set group =>   2
+Atom   4O    basis set group =>   3
+Atom   5C    basis set group =>   2
+Atom   6O    basis set group =>   3
+Atom   7C    basis set group =>   2
+Atom   8C    basis set group =>   2
+Atom   9N    basis set group =>   4
+Atom  10C    basis set group =>   2
+Atom  11N    basis set group =>   4
+Atom  12N    basis set group =>   4
+Atom  13C    basis set group =>   2
+Atom  14C    basis set group =>   2
+Atom  15C    basis set group =>   2
+Atom  16O    basis set group =>   3
+Atom  17N    basis set group =>   4
+Atom  18C    basis set group =>   2
+Atom  19N    basis set group =>   4
+Atom  20O    basis set group =>   3
+Atom  21O    basis set group =>   3
+Atom  22H    basis set group =>   5
+Atom  23H    basis set group =>   5
+Atom  24H    basis set group =>   5
+Atom  25H    basis set group =>   5
+Atom  26H    basis set group =>   5
+Atom  27H    basis set group =>   5
+Atom  28H    basis set group =>   5
+Atom  29H    basis set group =>   5
+Atom  30H    basis set group =>   5
+Atom  31H    basis set group =>   5
+Atom  32H    basis set group =>   5
+Atom  33P    basis set group =>   1
+Atom  34C    basis set group =>   2
+Atom  35O    basis set group =>   3
+Atom  36C    basis set group =>   2
+Atom  37O    basis set group =>   3
+Atom  38C    basis set group =>   2
+Atom  39O    basis set group =>   3
+Atom  40C    basis set group =>   2
+Atom  41C    basis set group =>   2
+Atom  42N    basis set group =>   4
+Atom  43C    basis set group =>   2
+Atom  44N    basis set group =>   4
+Atom  45N    basis set group =>   4
+Atom  46C    basis set group =>   2
+Atom  47C    basis set group =>   2
+Atom  48C    basis set group =>   2
+Atom  49O    basis set group =>   3
+Atom  50N    basis set group =>   4
+Atom  51C    basis set group =>   2
+Atom  52N    basis set group =>   4
+Atom  53O    basis set group =>   3
+Atom  54O    basis set group =>   3
+Atom  55H    basis set group =>   5
+Atom  56H    basis set group =>   5
+Atom  57H    basis set group =>   5
+Atom  58H    basis set group =>   5
+Atom  59H    basis set group =>   5
+Atom  60H    basis set group =>   5
+Atom  61H    basis set group =>   5
+Atom  62H    basis set group =>   5
+Atom  63H    basis set group =>   5
+Atom  64H    basis set group =>   5
+Atom  65H    basis set group =>   5
+Atom  66H    basis set group =>   5
+Atom  67O    basis set group =>   3
+Atom  68H    basis set group =>   5
+---------------------------------
+AUXILIARY/J BASIS SET INFORMATION
+---------------------------------
+There are 5 groups of distinct atoms
+
+ Group   1 Type P   : 14s5p5d2f contracted to 8s4p3d1f pattern {71111111/2111/311/2}
+ Group   2 Type C   : 8s3p3d contracted to 6s3p3d pattern {311111/111/111}
+ Group   3 Type O   : 8s3p3d contracted to 6s3p3d pattern {311111/111/111}
+ Group   4 Type N   : 8s3p3d contracted to 6s3p3d pattern {311111/111/111}
+ Group   5 Type H   : 5s2p1d contracted to 3s1p1d pattern {311/2/1}
+
+Atom   0P    basis set group =>   1
+Atom   1C    basis set group =>   2
+Atom   2O    basis set group =>   3
+Atom   3C    basis set group =>   2
+Atom   4O    basis set group =>   3
+Atom   5C    basis set group =>   2
+Atom   6O    basis set group =>   3
+Atom   7C    basis set group =>   2
+Atom   8C    basis set group =>   2
+Atom   9N    basis set group =>   4
+Atom  10C    basis set group =>   2
+Atom  11N    basis set group =>   4
+Atom  12N    basis set group =>   4
+Atom  13C    basis set group =>   2
+Atom  14C    basis set group =>   2
+Atom  15C    basis set group =>   2
+Atom  16O    basis set group =>   3
+Atom  17N    basis set group =>   4
+Atom  18C    basis set group =>   2
+Atom  19N    basis set group =>   4
+Atom  20O    basis set group =>   3
+Atom  21O    basis set group =>   3
+Atom  22H    basis set group =>   5
+Atom  23H    basis set group =>   5
+Atom  24H    basis set group =>   5
+Atom  25H    basis set group =>   5
+Atom  26H    basis set group =>   5
+Atom  27H    basis set group =>   5
+Atom  28H    basis set group =>   5
+Atom  29H    basis set group =>   5
+Atom  30H    basis set group =>   5
+Atom  31H    basis set group =>   5
+Atom  32H    basis set group =>   5
+Atom  33P    basis set group =>   1
+Atom  34C    basis set group =>   2
+Atom  35O    basis set group =>   3
+Atom  36C    basis set group =>   2
+Atom  37O    basis set group =>   3
+Atom  38C    basis set group =>   2
+Atom  39O    basis set group =>   3
+Atom  40C    basis set group =>   2
+Atom  41C    basis set group =>   2
+Atom  42N    basis set group =>   4
+Atom  43C    basis set group =>   2
+Atom  44N    basis set group =>   4
+Atom  45N    basis set group =>   4
+Atom  46C    basis set group =>   2
+Atom  47C    basis set group =>   2
+Atom  48C    basis set group =>   2
+Atom  49O    basis set group =>   3
+Atom  50N    basis set group =>   4
+Atom  51C    basis set group =>   2
+Atom  52N    basis set group =>   4
+Atom  53O    basis set group =>   3
+Atom  54O    basis set group =>   3
+Atom  55H    basis set group =>   5
+Atom  56H    basis set group =>   5
+Atom  57H    basis set group =>   5
+Atom  58H    basis set group =>   5
+Atom  59H    basis set group =>   5
+Atom  60H    basis set group =>   5
+Atom  61H    basis set group =>   5
+Atom  62H    basis set group =>   5
+Atom  63H    basis set group =>   5
+Atom  64H    basis set group =>   5
+Atom  65H    basis set group =>   5
+Atom  66H    basis set group =>   5
+Atom  67O    basis set group =>   3
+Atom  68H    basis set group =>   5
+
+
+           ************************************************************
+           *        Program running with 8 parallel MPI-processes     *
+           *              working on a common directory               *
+           ************************************************************
+------------------------------------------------------------------------------
+                             ORCA STARTUP CALCULATIONS
+                           -- RI-GTO INTEGRALS CHOSEN --
+------------------------------------------------------------------------------
+------------------------------------------------------------------------------
+                   ___                                                        
+                  /   \      - P O W E R E D   B Y -                         
+                 /     \                                                     
+                 |  |  |   _    _      __       _____    __    __             
+                 |  |  |  | |  | |    /  \     |  _  \  |  |  /  |          
+                  \  \/   | |  | |   /    \    | | | |  |  | /  /          
+                 / \  \   | |__| |  /  /\  \   | |_| |  |  |/  /          
+                |  |  |   |  __  | /  /__\  \  |    /   |      \           
+                |  |  |   | |  | | |   __   |  |    \   |  |\   \          
+                \     /   | |  | | |  |  |  |  | |\  \  |  | \   \       
+                 \___/    |_|  |_| |__|  |__|  |_| \__\ |__|  \__/        
+                                                                              
+                      - O R C A' S   B I G   F R I E N D -                    
+                                      &                                       
+                       - I N T E G R A L  F E E D E R -                       
+                                                                              
+ v1 FN, 2020, v2 2021, v3 2022-2024                                           
+------------------------------------------------------------------------------
+
+
+----------------------
+SHARK INTEGRAL PACKAGE
+----------------------
+
+Number of atoms                             ...     69
+Number of basis functions                   ...   1106
+Number of shells                            ...    504
+Maximum angular momentum                    ...      2
+Integral batch strategy                     ... SHARK/LIBINT Hybrid
+RI-J (if used) integral strategy            ... SPLIT-RIJ (Revised 2003 algorithm where possible)
+Printlevel                                  ...      1
+Contraction scheme used                     ... SEGMENTED contraction
+Prescreening option                         ... SCHWARTZ
+   Thresh                                   ... 2.500e-11
+   Tcut                                     ... 2.500e-12
+   Tpresel                                  ... 2.500e-12 
+Coulomb Range Separation                    ... NOT USED
+Exchange Range Separation                   ... NOT USED
+Multipole approximations                    ... NOT USED
+Finite Nucleus Model                        ... NOT USED
+CABS basis                                  ... NOT available
+Auxiliary Coulomb fitting basis             ... AVAILABLE
+   # of basis functions in Aux-J            ...   1638
+   # of shells in Aux-J                     ...    668
+   Maximum angular momentum in Aux-J        ...      3
+Auxiliary J/K fitting basis                 ... NOT available
+Auxiliary Correlation fitting basis         ... NOT available
+Auxiliary 'external' fitting basis          ... NOT available
+
+Checking pre-screening integrals            ... done (  0.0 sec) Dimension = 504
+   => SHARK Basis and OBASIS are compatible. Storing Pre-screening
+Shell pair information
+Shell pair cut-off parameter TPreSel        ...   2.5e-12
+Total number of shell pairs                 ...    127260
+Shell pairs after pre-screening             ...     69701
+Total number of primitive shell pairs       ...    469126
+Primitive shell pairs kept                  ...    148304
+          la=0 lb=0:  18589 shell pairs
+          la=1 lb=0:  24781 shell pairs
+          la=1 lb=1:   8242 shell pairs
+          la=2 lb=0:   9981 shell pairs
+          la=2 lb=1:   6711 shell pairs
+          la=2 lb=2:   1397 shell pairs
+
+Checking whether 4 symmetric matrices of dimension 1106 fit in memory
+:Max Core in MB      =   2500.00
+ MB in use           =     85.24
+ MB left             =   2414.76
+ MB needed           =     18.68
+ Data fit in memory  = YES
+Calculating RI/J V-Matrix + Cholesky decomp.... done (  0.1 sec)
+Calculating Nuclear repulsion               ... done (  0.0 sec) ENN=   6714.273778687545 Eh
+
+Diagonalization of the overlap matrix:
+Smallest eigenvalue                        ... 1.555e-05
+Time for diagonalization                   ...    0.134 sec
+Threshold for overlap eigenvalues          ... 1.000e-07
+Number of eigenvalues below threshold      ... 0
+Time for construction of square roots      ...    0.079 sec
+Total time needed                          ...    0.221 sec
+
+-------------------
+DFT GRID GENERATION
+-------------------
+
+General Integration Accuracy     IntAcc      ... 4.388
+Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+Angular Grid (max. ang.)         AngularGrid ... 4 (Lebedev-302)
+Angular grid pruning method      GridPruning ... 4 (adaptive)
+Weight generation scheme         WeightScheme... mBecke (2022)
+Basis function cutoff            BFCut       ... 1.0000e-11
+Integration weight cutoff        WCut        ... 1.0000e-14
+Partially contracted basis set               ... off
+Rotationally invariant grid construction     ... off
+Angular grids for H and He will be reduced by one unit
+Diffuse basis detected: some atoms will have their outermost
+                        angular grid increased by 1.
+
+Total number of grid points                  ...   349626
+Total number of batches                      ...     5499
+Average number of points per batch           ...       63
+Average number of grid points per atom       ...     5067
+Grids setup in   2.5 sec
+Initializing property integral containers    ... done (  0.0 sec)
+
+SHARK setup successfully completed in   3.4 seconds
+
+Maximum memory used throughout the entire STARTUP-calculation: 153.9 MB
+[1793283691.424998] [cff010:4135104:0]           mpool.c:54   UCX  WARN  object 0x53f3e80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425015] [cff010:4135104:0]           mpool.c:54   UCX  WARN  object 0x53f4040 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425021] [cff010:4135104:0]           mpool.c:54   UCX  WARN  object 0x53f4200 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425028] [cff010:4135104:0]           mpool.c:54   UCX  WARN  object 0x53f43c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425006] [cff010:4135105:0]           mpool.c:54   UCX  WARN  object 0x53f3e80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.424998] [cff010:4135107:0]           mpool.c:54   UCX  WARN  object 0x53f3e80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425015] [cff010:4135107:0]           mpool.c:54   UCX  WARN  object 0x53f4040 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425022] [cff010:4135107:0]           mpool.c:54   UCX  WARN  object 0x53f4200 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425028] [cff010:4135107:0]           mpool.c:54   UCX  WARN  object 0x53f43c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425034] [cff010:4135107:0]           mpool.c:54   UCX  WARN  object 0x53f4580 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425040] [cff010:4135107:0]           mpool.c:54   UCX  WARN  object 0x53f4740 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425031] [cff010:4135102:0]           mpool.c:54   UCX  WARN  object 0x53f4580 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425045] [cff010:4135102:0]           mpool.c:54   UCX  WARN  object 0x53f4740 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425035] [cff010:4135104:0]           mpool.c:54   UCX  WARN  object 0x53f4580 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425040] [cff010:4135104:0]           mpool.c:54   UCX  WARN  object 0x53f4740 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425048] [cff010:4135104:0]           mpool.c:54   UCX  WARN  object 0x53f4900 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425053] [cff010:4135104:0]           mpool.c:54   UCX  WARN  object 0x53f4ac0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425022] [cff010:4135106:0]           mpool.c:54   UCX  WARN  object 0x53f3e80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283691.425039] [cff010:4135106:0]           mpool.c:54   UCX  WARN  object 0x53f4040 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283691.425046] [cff010:4135106:0]           mpool.c:54   UCX  WARN  object 0x53f4200 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283691.425052] [cff010:4135106:0]           mpool.c:54   UCX  WARN  object 0x53f43c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283691.425022] [cff010:4135109:0]           mpool.c:54   UCX  WARN  object 0x53f3e80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425038] [cff010:4135109:0]           mpool.c:54   UCX  WARN  object 0x53f4040 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425044] [cff010:4135109:0]           mpool.c:54   UCX  WARN  object 0x53f4200 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425050] [cff010:4135109:0]           mpool.c:54   UCX  WARN  object 0x53f43c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425056] [cff010:4135109:0]           mpool.c:54   UCX  WARN  object 0x53f4580 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425062] [cff010:4135109:0]           mpool.c:54   UCX  WARN  object 0x53f4740 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425047] [cff010:4135107:0]           mpool.c:54   UCX  WARN  object 0x53f4900 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425052] [cff010:4135107:0]           mpool.c:54   UCX  WARN  object 0x53f4ac0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425068] [cff010:4135109:0]           mpool.c:54   UCX  WARN  object 0x53f4900 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425074] [cff010:4135109:0]           mpool.c:54   UCX  WARN  object 0x53f4ac0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425083] [cff010:4135103:0]           mpool.c:54   UCX  WARN  object 0x53f3e80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425052] [cff010:4135102:0]           mpool.c:54   UCX  WARN  object 0x53f4900 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425059] [cff010:4135102:0]           mpool.c:54   UCX  WARN  object 0x53f4ac0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425066] [cff010:4135102:0]           mpool.c:54   UCX  WARN  object 0x53f5000 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425072] [cff010:4135102:0]           mpool.c:54   UCX  WARN  object 0x53f51c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425078] [cff010:4135102:0]           mpool.c:54   UCX  WARN  object 0x53f5380 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425060] [cff010:4135104:0]           mpool.c:54   UCX  WARN  object 0x53f4c80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425060] [cff010:4135106:0]           mpool.c:54   UCX  WARN  object 0x53f4580 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283691.425066] [cff010:4135106:0]           mpool.c:54   UCX  WARN  object 0x53f4740 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283691.425072] [cff010:4135106:0]           mpool.c:54   UCX  WARN  object 0x53f4900 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283691.425078] [cff010:4135106:0]           mpool.c:54   UCX  WARN  object 0x53f4ac0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283691.425083] [cff010:4135106:0]           mpool.c:54   UCX  WARN  object 0x53f4c80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283691.425094] [cff010:4135106:0]           mpool.c:54   UCX  WARN  object 0x53f4e40 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 17408 rendezvous copy from mapped remote memory xpmem/memory 850 was not returned to mpool ucp_requests
+[1793283691.425103] [cff010:4135103:0]           mpool.c:54   UCX  WARN  object 0x53f4040 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425111] [cff010:4135103:0]           mpool.c:54   UCX  WARN  object 0x53f4200 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425117] [cff010:4135103:0]           mpool.c:54   UCX  WARN  object 0x53f43c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425123] [cff010:4135103:0]           mpool.c:54   UCX  WARN  object 0x53f4580 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425129] [cff010:4135103:0]           mpool.c:54   UCX  WARN  object 0x53f4740 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425135] [cff010:4135103:0]           mpool.c:54   UCX  WARN  object 0x53f4900 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425140] [cff010:4135103:0]           mpool.c:54   UCX  WARN  object 0x53f4ac0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425146] [cff010:4135103:0]           mpool.c:54   UCX  WARN  object 0x53f4c80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425200] [cff010:4135105:0]           mpool.c:54   UCX  WARN  object 0x53f4040 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425208] [cff010:4135105:0]           mpool.c:54   UCX  WARN  object 0x53f4200 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425246] [cff010:4135105:0]           mpool.c:54   UCX  WARN  object 0x53f43c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425267] [cff010:4135105:0]           mpool.c:54   UCX  WARN  object 0x53f4580 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425289] [cff010:4135105:0]           mpool.c:54   UCX  WARN  object 0x53f4740 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425309] [cff010:4135105:0]           mpool.c:54   UCX  WARN  object 0x53f4900 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425330] [cff010:4135105:0]           mpool.c:54   UCX  WARN  object 0x53f4ac0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425350] [cff010:4135105:0]           mpool.c:54   UCX  WARN  object 0x53f4c80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283691.425372] [cff010:4135105:0]           mpool.c:54   UCX  WARN  object 0x53f51c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 17984 rendezvous copy from mapped remote memory xpmem/memory 863 was not returned to mpool ucp_requests
+
+
+           ************************************************************
+           *        Program running with 8 parallel MPI-processes     *
+           *              working on a common directory               *
+           ************************************************************
+-------------------------------------------------------------------------------
+                                 ORCA GUESS
+                   Start orbitals & Density for SCF / CASSCF
+-------------------------------------------------------------------------------
+
+------------
+SCF SETTINGS
+------------
+Hamiltonian:
+ Density Functional     Method          .... DFT(GTOs)
+  Functional kind                       .... Exchange
+  Functional name                       .... Re-regularized SCAN exchange by Furness et al
+  Functional family                     .... MGGA
+  Functional refs                              
+    [ 0] J. W. Furness, A. D. Kaplan, J. Ning, J. P. Perdew, and J. Sun.,  J. Phys. Chem. Lett. 11, 8208-8215 (2020), doi: 10.1021/acs.jpclett.0c02405
+    [ 1] J. W. Furness, A. D. Kaplan, J. Ning, J. P. Perdew, and J. Sun.,  J. Phys. Chem. Lett. 11, 9248-9248 (2020), doi: 10.1021/acs.jpclett.0c03077
+  Functional external parameters        .... 6
+    Parameter  0 _c1        =  6.670000e-01 : c1 parameter        
+    Parameter  1 _c2        =  8.000000e-01 : c2 parameter        
+    Parameter  2 _d         =  1.240000e+00 : d parameter         
+    Parameter  3 _k1        =  6.500000e-02 : k1 parameter        
+    Parameter  4 _eta       =  1.000000e-03 : eta parameter       
+    Parameter  5 _dp2       =  3.610000e-01 : dp2 parameter       
+  Functional kind                       .... Correlation
+  Functional name                       .... Re-regularized SCAN correlation by Furness et al
+  Functional family                     .... MGGA
+  Functional refs                              
+    [ 0] J. W. Furness, A. D. Kaplan, J. Ning, J. P. Perdew, and J. Sun.,  J. Phys. Chem. Lett. 11, 8208-8215 (2020), doi: 10.1021/acs.jpclett.0c02405
+    [ 1] J. W. Furness, A. D. Kaplan, J. Ning, J. P. Perdew, and J. Sun.,  J. Phys. Chem. Lett. 11, 9248-9248 (2020), doi: 10.1021/acs.jpclett.0c03077
+  Functional external parameters        .... 1
+    Parameter  0 _eta       =  1.000000e-03 : Regularization parameter
+ Gradients option       PostSCFGGA      .... off
+ RI-approximation to the Coulomb term is turned on
+   Number of AuxJ basis functions       .... 1638
+
+
+General Settings:
+ Integral files         IntName         .... cp_Protein_vs_DNA_B_own_r2scan3c
+ Hartree-Fock type      HFTyp           .... RHF
+ Total Charge           Charge          ....   -2
+ Multiplicity           Mult            ....    1
+ Number of Electrons    NEL             ....  350
+ Basis Dimension        Dim             .... 1106
+ Nuclear Repulsion      ENuc            ....   6714.2737786875 Eh
+
+Convergence Acceleration:
+ AO-DIIS                CNVDIIS         .... on
+   Start iteration      DIISMaxIt       ....    12
+   Startup error        DIISStart       ....  0.200000
+   # of expansion vecs  DIISMaxEq       ....     5
+   Bias factor          DIISBfac        ....   1.050
+   Max. coefficient     DIISMaxC        ....  10.000
+ MO-DIIS                CNVKDIIS        .... off
+ Trust-Rad. Augm. Hess. CNVTRAH         .... auto
+   Auto Start mean grad. ratio tolernc. ....  1.125000
+   Auto Start start iteration           ....    50
+   Auto Start num. interpolation iter.  ....    10
+   Max. Number of Micro iterations      ....    24
+   Max. Number of Macro iterations      .... Maxiter - #DIIS iter
+   Number of Davidson start vectors     ....     2
+   Converg. threshold    (grad. norm)   ....   1.000e-05
+   Grad. Scal. Fac. for Micro threshold ....   0.100
+   Minimum threshold for Micro iter.    ....   1.000e-02
+   NR start threshold (gradient norm)   ....   1.000e-04
+   Initial trust radius                 ....   0.400
+   Minimum AH scaling param. (alpha)    ....   1.000
+   Maximum AH scaling param. (alpha)    .... 1000.000
+   Quad. conv. algorithm                .... NR
+   White noise on init. David. guess    .... on
+   Maximum white noise                  ....   0.010
+   Pseudo random numbers                .... off
+   Inactive MOs                         .... canonical
+   Orbital update algorithm             .... Taylor
+   Preconditioner                       .... Diag
+   Full preconditioner red. dimension   ....   250
+   COSX micro iterations for RIJONX calc.... off
+ SOSCF                 CNVSOSCF           .... on
+   Start iteration     SOSCFMaxIt         ....   150
+   Startup grad/error  SOSCFStart         ....  0.003300
+   Hessian update      SOSCFHessUp        .... L-BFGS
+   Autom. constraints  SOSCFAutoConstrain .... off
+ Level Shifting         CNVShift        .... on
+   Level shift para.    LevelShift      ....    0.2500
+   Turn off err/grad.   ShiftErr        ....    0.0010
+ Zerner damping         CNVZerner       .... off
+ Static damping         CNVDamp         .... on
+   Fraction old density DampFac         ....    0.7000
+   Max. Damping (<1)    DampMax         ....    0.9800
+   Min. Damping (>=0)   DampMin         ....    0.0000
+   Turn off err/grad.   DampErr         ....    0.1000
+
+SCF Procedure:
+ Maximum # iterations   MaxIter         ....   350
+ SCF integral mode      SCFMode         .... Direct
+   Integral package                     .... SHARK and LIBINT hybrid scheme
+ Reset frequency        DirectResetFreq ....    20
+ Integral Threshold     Thresh          ....  2.500e-11 Eh
+ Primitive CutOff       TCut            ....  2.500e-12 Eh
+
+Convergence Tolerance:
+ Convergence Check Mode ConvCheckMode   .... Total+1el-Energy
+ Convergence forced     ConvForced      .... 0
+ Energy Change          TolE            ....  1.000e-08 Eh
+ 1-El. energy change                    ....  1.000e-05 Eh
+ Orbital Gradient       TolG            ....  1.000e-05
+ Orbital Rotation angle TolX            ....  1.000e-05
+ DIIS Error             TolErr          ....  5.000e-07
+
+------------------------------
+INITIAL GUESS: MODEL POTENTIAL
+------------------------------
+Loading Hartree-Fock densities                     ... done
+Calculating cut-offs                               ... done
+Initializing the effective Hamiltonian             ... done
+Setting up the integral package (SHARK)            ... done
+Starting the Coulomb interaction                   ... done (   1.3 sec)
+Making the grid                                    ... done (   0.7 sec)
+Mapping shells                                     ... done
+Starting the XC term evaluation                    ... done (   0.6 sec)
+  promolecular density results
+     # of electrons  =    347.984251352
+     EX              =   -326.340136876
+     EC              =    -12.121175006
+     EX+EC           =   -338.461311882
+Transforming the Hamiltonian                       ... done (   0.1 sec)
+Diagonalizing the Hamiltonian                      ... done (   0.1 sec)
+Back transforming the eigenvectors                 ... done (   0.0 sec)
+Now organizing SCF variables                       ... done
+                      ------------------
+                      INITIAL GUESS DONE (   2.9 sec)
+                      ------------------
+             **** ENERGY FILE WAS UPDATED (cp_Protein_vs_DNA_B_own_r2scan3c.en.tmp) ****
+Finished Guess after   3.4 sec
+Maximum memory used throughout the entire GUESS-calculation: 120.2 MB
+[1793283694.999372] [cff010:4135149:0]           mpool.c:54   UCX  WARN  object 0x54651c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999389] [cff010:4135149:0]           mpool.c:54   UCX  WARN  object 0x5465380 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999396] [cff010:4135149:0]           mpool.c:54   UCX  WARN  object 0x5465540 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 17984 rendezvous copy from mapped remote memory xpmem/memory 863 was not returned to mpool ucp_requests
+[1793283694.999401] [cff010:4135149:0]           mpool.c:54   UCX  WARN  object 0x5465700 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999372] [cff010:4135151:0]           mpool.c:54   UCX  WARN  object 0x5465540 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999388] [cff010:4135151:0]           mpool.c:54   UCX  WARN  object 0x5465700 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999395] [cff010:4135151:0]           mpool.c:54   UCX  WARN  object 0x54658c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999401] [cff010:4135151:0]           mpool.c:54   UCX  WARN  object 0x5465a80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999406] [cff010:4135151:0]           mpool.c:54   UCX  WARN  object 0x5465c40 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999412] [cff010:4135151:0]           mpool.c:54   UCX  WARN  object 0x5465e00 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999407] [cff010:4135149:0]           mpool.c:54   UCX  WARN  object 0x54658c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999412] [cff010:4135149:0]           mpool.c:54   UCX  WARN  object 0x5465a80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999417] [cff010:4135149:0]           mpool.c:54   UCX  WARN  object 0x5465c40 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999423] [cff010:4135149:0]           mpool.c:54   UCX  WARN  object 0x5465e00 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999429] [cff010:4135149:0]           mpool.c:54   UCX  WARN  object 0x5465fc0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999417] [cff010:4135151:0]           mpool.c:54   UCX  WARN  object 0x5465fc0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999422] [cff010:4135151:0]           mpool.c:54   UCX  WARN  object 0x5466180 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999434] [cff010:4135149:0]           mpool.c:54   UCX  WARN  object 0x5466180 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999452] [cff010:4135153:0]           mpool.c:54   UCX  WARN  object 0x5465540 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999466] [cff010:4135153:0]           mpool.c:54   UCX  WARN  object 0x5465700 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999473] [cff010:4135153:0]           mpool.c:54   UCX  WARN  object 0x54658c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999479] [cff010:4135153:0]           mpool.c:54   UCX  WARN  object 0x5465a80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999484] [cff010:4135153:0]           mpool.c:54   UCX  WARN  object 0x5465c40 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999490] [cff010:4135153:0]           mpool.c:54   UCX  WARN  object 0x5465e00 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999495] [cff010:4135153:0]           mpool.c:54   UCX  WARN  object 0x5465fc0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999501] [cff010:4135153:0]           mpool.c:54   UCX  WARN  object 0x5466180 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999600] [cff010:4135147:0]           mpool.c:54   UCX  WARN  object 0x5465380 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999615] [cff010:4135147:0]           mpool.c:54   UCX  WARN  object 0x5465540 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999622] [cff010:4135147:0]           mpool.c:54   UCX  WARN  object 0x5465700 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999629] [cff010:4135147:0]           mpool.c:54   UCX  WARN  object 0x54658c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999635] [cff010:4135147:0]           mpool.c:54   UCX  WARN  object 0x5465a80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999641] [cff010:4135147:0]           mpool.c:54   UCX  WARN  object 0x5465c40 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999646] [cff010:4135147:0]           mpool.c:54   UCX  WARN  object 0x5465e00 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999642] [cff010:4135150:0]           mpool.c:54   UCX  WARN  object 0x54651c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283694.999657] [cff010:4135150:0]           mpool.c:54   UCX  WARN  object 0x5465380 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283694.999653] [cff010:4135147:0]           mpool.c:54   UCX  WARN  object 0x5465fc0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999659] [cff010:4135147:0]           mpool.c:54   UCX  WARN  object 0x5466180 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999664] [cff010:4135150:0]           mpool.c:54   UCX  WARN  object 0x5465540 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 17408 rendezvous copy from mapped remote memory xpmem/memory 850 was not returned to mpool ucp_requests
+[1793283694.999670] [cff010:4135150:0]           mpool.c:54   UCX  WARN  object 0x5465700 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283694.999676] [cff010:4135150:0]           mpool.c:54   UCX  WARN  object 0x54658c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283694.999682] [cff010:4135150:0]           mpool.c:54   UCX  WARN  object 0x5465a80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283694.999687] [cff010:4135150:0]           mpool.c:54   UCX  WARN  object 0x5465c40 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283694.999693] [cff010:4135150:0]           mpool.c:54   UCX  WARN  object 0x5465e00 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283694.999698] [cff010:4135150:0]           mpool.c:54   UCX  WARN  object 0x5465fc0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283694.999704] [cff010:4135150:0]           mpool.c:54   UCX  WARN  object 0x5466180 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283694.999762] [cff010:4135148:0]           mpool.c:54   UCX  WARN  object 0x5465380 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999777] [cff010:4135148:0]           mpool.c:54   UCX  WARN  object 0x5465540 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999784] [cff010:4135148:0]           mpool.c:54   UCX  WARN  object 0x5465700 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999790] [cff010:4135148:0]           mpool.c:54   UCX  WARN  object 0x54658c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999796] [cff010:4135148:0]           mpool.c:54   UCX  WARN  object 0x5465a80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999802] [cff010:4135148:0]           mpool.c:54   UCX  WARN  object 0x5465c40 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999807] [cff010:4135148:0]           mpool.c:54   UCX  WARN  object 0x5465e00 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999813] [cff010:4135148:0]           mpool.c:54   UCX  WARN  object 0x5465fc0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283694.999818] [cff010:4135148:0]           mpool.c:54   UCX  WARN  object 0x5466180 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283695.001231] [cff010:4135146:0]           mpool.c:54   UCX  WARN  object 0x5465700 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283695.001246] [cff010:4135146:0]           mpool.c:54   UCX  WARN  object 0x54658c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283695.001253] [cff010:4135146:0]           mpool.c:54   UCX  WARN  object 0x5465a80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283695.001259] [cff010:4135146:0]           mpool.c:54   UCX  WARN  object 0x5465c40 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283695.001266] [cff010:4135146:0]           mpool.c:54   UCX  WARN  object 0x5465e00 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283695.001272] [cff010:4135146:0]           mpool.c:54   UCX  WARN  object 0x5465fc0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283695.001278] [cff010:4135146:0]           mpool.c:54   UCX  WARN  object 0x5466180 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+
+
+           ************************************************************
+           *        Program running with 8 parallel MPI-processes     *
+           *              working on a common directory               *
+           ************************************************************
+
+-------------------------------------------------------------------------------------------
+                                      ORCA LEAN-SCF
+                              memory conserving SCF solver
+-------------------------------------------------------------------------------------------
+
+--------------------
+CPCM SOLVATION MODEL
+--------------------
+CPCM parameters:
+  Epsilon                                         ...      80.1510
+  Refrac                                          ...       1.3328
+  Rsolv                                           ...       1.3000
+  Surface type                                    ... GAUSSIAN VDW
+  Discretization scheme                           ... Constant charge density
+    Threshold for H atoms                         ...       5.0000 (charges/Ang^2)
+    Threshold for non-H atoms                     ...       5.0000 (charges/Ang^2)
+  Epsilon function type                           ...         CPCM
+Solvent:                                          ... WATER
+Radii:
+  Scheme                                          ... Element-dependent radii
+  Radius for P  used is    4.0818 Bohr (=   2.1600 Ang.)
+  Radius for C  used is    3.8550 Bohr (=   2.0400 Ang.)
+  Radius for O  used is    3.4469 Bohr (=   1.8240 Ang.)
+  Radius for N  used is    3.5149 Bohr (=   1.8600 Ang.)
+  Radius for H  used is    2.4944 Bohr (=   1.3200 Ang.)
+Calculating surface                               ...        done! (  0.0s)
+Cavity surface points                             ...         5622
+Cavity Volume                                     ...    4401.3440
+Cavity Surface-area                               ...    2106.7071
+Calculating surface distance matrix               ...        done! (  0.2s)
+Performing Cholesky decomposition & store         ...        done! (  0.7s)
+Overall time for CPCM initialization              ...                 0.9s
+
+----------------------------------------D-I-I-S--------------------------------------------
+Iteration    Energy (Eh)           Delta-E    RMSDP     MaxDP     DIISErr   Damp  Time(sec)
+-------------------------------------------------------------------------------------------
+               ***  Starting incremental Fock matrix formation  ***
+    1    -2983.5687241187906693     0.00e+00  8.06e-03  5.72e-01  3.83e-01  0.700   9.6
+    2    -2984.3110987437858057    -7.42e-01  7.17e-03  5.23e-01  1.43e-01  0.700   8.7
+                               ***Turning on AO-DIIS***
+    3    -2984.5476594000147088    -2.37e-01  2.42e-03  1.19e-01  3.87e-02  0.700   8.3
+    4    -2984.7035306787374793    -1.56e-01  2.84e-03  9.87e-02  1.71e-02  0.000   7.9
+    5    -2985.0637763963759426    -3.60e-01  1.97e-03  1.44e-01  9.54e-03  0.000   8.1
+    6    -2985.0661553294185069    -2.38e-03  6.31e-04  3.68e-02  4.07e-03  0.000   7.6
+                              *** Initializing SOSCF ***
+---------------------------------------S-O-S-C-F--------------------------------------
+Iteration    Energy (Eh)           Delta-E    RMSDP     MaxDP     MaxGrad    Time(sec)
+--------------------------------------------------------------------------------------
+    7    -2985.0663603320963375    -2.05e-04  2.45e-04  1.61e-02  2.97e-03     7.5
+               *** Restarting incremental Fock matrix formation ***
+    8    -2985.0664125900557337    -5.23e-05  1.31e-04  6.60e-03  1.33e-04     9.5
+    9    -2985.0664152335348263    -2.64e-06  3.23e-05  1.60e-03  1.15e-04     6.5
+   10    -2985.0664183776634673    -3.14e-06  4.24e-05  2.41e-03  7.02e-05     6.2
+   11    -2985.0664185840914797    -2.06e-07  1.07e-05  5.39e-04  4.66e-05     6.1
+   12    -2985.0664188971668409    -3.13e-07  1.40e-05  7.20e-04  2.16e-05     5.8
+   13    -2985.0664188773980641     1.98e-08  4.46e-06  3.14e-04  1.86e-05     5.8
+   14    -2985.0664189061435536    -2.87e-08  6.04e-06  4.09e-04  8.57e-06     5.6
+   15    -2985.0664189388180603    -3.27e-08  3.68e-06  2.70e-04  9.43e-06     5.5
+   16    -2985.0664190258312374    -8.70e-08  6.05e-06  3.49e-04  2.16e-06     5.3
+                  *** Gradient check signals convergence ***
+
+               *****************************************************
+               *                     SUCCESS                       *
+               *           SCF CONVERGED AFTER  16 CYCLES          *
+               *****************************************************
+
+             **** ENERGY FILE WAS UPDATED (cp_Protein_vs_DNA_B_own_r2scan3c.en.tmp) ****
+
+----------------
+TOTAL SCF ENERGY
+----------------
+
+Total Energy       :      -2985.06641896439305 Eh          -81227.78680 eV
+
+Components:
+Nuclear Repulsion  :       6714.27377868754502 Eh          182704.67804 eV
+Electronic Energy  :      -9698.94215220722253 Eh         -263921.63348 eV
+One Electron Energy:     -17541.41165604669732 Eh         -477326.07795 eV
+Two Electron Energy:       7842.46950383947569 Eh          213404.44447 eV
+CPCM Dielectric    :         -0.39804544471616 Eh             -10.83137 eV
+
+Virial components:
+Potential Energy   :      -5959.12703120099741 Eh         -162156.09038 eV
+Kinetic Energy     :       2974.06061223660436 Eh           80928.30357 eV
+Virial Ratio       :          2.00370059933631
+
+DFT components:
+N(Alpha)           :      175.000018906904 electrons
+N(Beta)            :      175.000018906904 electrons
+N(Total)           :      350.000037813809 electrons
+E(X)               :     -333.429046275203 Eh       
+E(C)               :      -11.969177513689 Eh       
+E(XC)              :     -345.398223788892 Eh       
+
+CPCM Solvation Model Properties:
+Surface-charge          :          1.96383971323289
+Corrected charge        :          2.00000000000000
+Outlying charge corr.   :          0.00005565774248 Eh               0.00151 eV
+Free-energy (cav+disp)  :  This term is not implemented in the current solvation scheme
+
+---------------
+SCF CONVERGENCE
+---------------
+
+  Last Energy change         ...    8.7013e-08  Tolerance :   1.0000e-08
+  Last MAX-Density change    ...    3.4863e-04  Tolerance :   1.0000e-07
+  Last RMS-Density change    ...    6.0530e-06  Tolerance :   5.0000e-09
+  Last DIIS Error            ...    2.9698e-03  Tolerance :   5.0000e-07
+  Last Orbital Gradient      ...    2.1604e-06  Tolerance :   1.0000e-05
+  Last Orbital Rotation      ...    1.2246e-05  Tolerance :   1.0000e-05
+
+
+----------------
+ORBITAL ENERGIES
+----------------
+
+  NO   OCC          E(Eh)            E(eV) 
+   0   2.0000     -76.867845     -2091.6804 
+   1   2.0000     -76.851790     -2091.2435 
+   2   2.0000     -18.970861      -516.2234 
+   3   2.0000     -18.970434      -516.2117 
+   4   2.0000     -18.967465      -516.1310 
+   5   2.0000     -18.965643      -516.0814 
+   6   2.0000     -18.963253      -516.0163 
+   7   2.0000     -18.958004      -515.8735 
+   8   2.0000     -18.950927      -515.6809 
+   9   2.0000     -18.924815      -514.9704 
+  10   2.0000     -18.923984      -514.9478 
+  11   2.0000     -18.883203      -513.8381 
+  12   2.0000     -18.875982      -513.6416 
+  13   2.0000     -18.867238      -513.4037 
+  14   2.0000     -18.865790      -513.3642 
+  15   2.0000     -14.228055      -387.1651 
+  16   2.0000     -14.227007      -387.1366 
+  17   2.0000     -14.220629      -386.9630 
+  18   2.0000     -14.219970      -386.9451 
+  19   2.0000     -14.189882      -386.1263 
+  20   2.0000     -14.189176      -386.1071 
+  21   2.0000     -14.164319      -385.4307 
+  22   2.0000     -14.163309      -385.4032 
+  23   2.0000     -14.161994      -385.3675 
+  24   2.0000     -14.161835      -385.3631 
+  25   2.0000     -10.165622      -276.6207 
+  26   2.0000     -10.164624      -276.5935 
+  27   2.0000     -10.142846      -276.0009 
+  28   2.0000     -10.142568      -275.9933 
+  29   2.0000     -10.134090      -275.7626 
+  30   2.0000     -10.132665      -275.7238 
+  31   2.0000     -10.111051      -275.1357 
+  32   2.0000     -10.110026      -275.1078 
+  33   2.0000     -10.098952      -274.8064 
+  34   2.0000     -10.097571      -274.7689 
+  35   2.0000     -10.096737      -274.7462 
+  36   2.0000     -10.094154      -274.6759 
+  37   2.0000     -10.092618      -274.6341 
+  38   2.0000     -10.092431      -274.6290 
+  39   2.0000     -10.088022      -274.5090 
+  40   2.0000     -10.085912      -274.4516 
+  41   2.0000     -10.054918      -273.6082 
+  42   2.0000     -10.054256      -273.5902 
+  43   2.0000     -10.038094      -273.1504 
+  44   2.0000     -10.033979      -273.0385 
+  45   2.0000      -6.545540      -178.1132 
+  46   2.0000      -6.532455      -177.7571 
+  47   2.0000      -4.691822      -127.6710 
+  48   2.0000      -4.690737      -127.6415 
+  49   2.0000      -4.688571      -127.5825 
+  50   2.0000      -4.678311      -127.3033 
+  51   2.0000      -4.677426      -127.2792 
+  52   2.0000      -4.675611      -127.2298 
+  53   2.0000      -1.041984       -28.3538 
+  54   2.0000      -1.036019       -28.1915 
+  55   2.0000      -1.030876       -28.0516 
+  56   2.0000      -1.026932       -27.9442 
+  57   2.0000      -1.019407       -27.7395 
+  58   2.0000      -1.017755       -27.6945 
+  59   2.0000      -0.997720       -27.1493 
+  60   2.0000      -0.995658       -27.0932 
+  61   2.0000      -0.990799       -26.9610 
+  62   2.0000      -0.987689       -26.8764 
+  63   2.0000      -0.982683       -26.7402 
+  64   2.0000      -0.972920       -26.4745 
+  65   2.0000      -0.971944       -26.4479 
+  66   2.0000      -0.908528       -24.7223 
+  67   2.0000      -0.903933       -24.5973 
+  68   2.0000      -0.881664       -23.9913 
+  69   2.0000      -0.880848       -23.9691 
+  70   2.0000      -0.880622       -23.9630 
+  71   2.0000      -0.879392       -23.9295 
+  72   2.0000      -0.873251       -23.7624 
+  73   2.0000      -0.870567       -23.6893 
+  74   2.0000      -0.860380       -23.4121 
+  75   2.0000      -0.860084       -23.4041 
+  76   2.0000      -0.759754       -20.6740 
+  77   2.0000      -0.754372       -20.5275 
+  78   2.0000      -0.745581       -20.2883 
+  79   2.0000      -0.745112       -20.2755 
+  80   2.0000      -0.731410       -19.9027 
+  81   2.0000      -0.730415       -19.8756 
+  82   2.0000      -0.665724       -18.1153 
+  83   2.0000      -0.662065       -18.0157 
+  84   2.0000      -0.645328       -17.5603 
+  85   2.0000      -0.644349       -17.5336 
+  86   2.0000      -0.632061       -17.1993 
+  87   2.0000      -0.630594       -17.1593 
+  88   2.0000      -0.612161       -16.6578 
+  89   2.0000      -0.605672       -16.4812 
+  90   2.0000      -0.575800       -15.6683 
+  91   2.0000      -0.571020       -15.5382 
+  92   2.0000      -0.568538       -15.4707 
+  93   2.0000      -0.565481       -15.3875 
+  94   2.0000      -0.538542       -14.6545 
+  95   2.0000      -0.533826       -14.5261 
+  96   2.0000      -0.532984       -14.5032 
+  97   2.0000      -0.526745       -14.3335 
+  98   2.0000      -0.524935       -14.2842 
+  99   2.0000      -0.522151       -14.2085 
+ 100   2.0000      -0.513886       -13.9836 
+ 101   2.0000      -0.512599       -13.9485 
+ 102   2.0000      -0.500756       -13.6263 
+ 103   2.0000      -0.498074       -13.5533 
+ 104   2.0000      -0.493165       -13.4197 
+ 105   2.0000      -0.479729       -13.0541 
+ 106   2.0000      -0.477180       -12.9847 
+ 107   2.0000      -0.466647       -12.6981 
+ 108   2.0000      -0.464735       -12.6461 
+ 109   2.0000      -0.462085       -12.5740 
+ 110   2.0000      -0.459877       -12.5139 
+ 111   2.0000      -0.457500       -12.4492 
+ 112   2.0000      -0.449597       -12.2342 
+ 113   2.0000      -0.446841       -12.1592 
+ 114   2.0000      -0.443205       -12.0602 
+ 115   2.0000      -0.430850       -11.7240 
+ 116   2.0000      -0.428177       -11.6513 
+ 117   2.0000      -0.422249       -11.4900 
+ 118   2.0000      -0.421129       -11.4595 
+ 119   2.0000      -0.413160       -11.2426 
+ 120   2.0000      -0.412505       -11.2248 
+ 121   2.0000      -0.411184       -11.1889 
+ 122   2.0000      -0.406022       -11.0484 
+ 123   2.0000      -0.403663       -10.9842 
+ 124   2.0000      -0.403350       -10.9757 
+ 125   2.0000      -0.394491       -10.7347 
+ 126   2.0000      -0.394001       -10.7213 
+ 127   2.0000      -0.389081       -10.5874 
+ 128   2.0000      -0.384991       -10.4761 
+ 129   2.0000      -0.383398       -10.4328 
+ 130   2.0000      -0.380763       -10.3611 
+ 131   2.0000      -0.371679       -10.1139 
+ 132   2.0000      -0.367727       -10.0064 
+ 133   2.0000      -0.364151        -9.9091 
+ 134   2.0000      -0.363185        -9.8828 
+ 135   2.0000      -0.361637        -9.8406 
+ 136   2.0000      -0.357651        -9.7322 
+ 137   2.0000      -0.352763        -9.5992 
+ 138   2.0000      -0.342414        -9.3176 
+ 139   2.0000      -0.331945        -9.0327 
+ 140   2.0000      -0.326631        -8.8881 
+ 141   2.0000      -0.323707        -8.8085 
+ 142   2.0000      -0.318088        -8.6556 
+ 143   2.0000      -0.307148        -8.3579 
+ 144   2.0000      -0.303363        -8.2549 
+ 145   2.0000      -0.299335        -8.1453 
+ 146   2.0000      -0.297868        -8.1054 
+ 147   2.0000      -0.297192        -8.0870 
+ 148   2.0000      -0.295506        -8.0411 
+ 149   2.0000      -0.292861        -7.9691 
+ 150   2.0000      -0.288635        -7.8542 
+ 151   2.0000      -0.281560        -7.6616 
+ 152   2.0000      -0.275400        -7.4940 
+ 153   2.0000      -0.270615        -7.3638 
+ 154   2.0000      -0.268738        -7.3127 
+ 155   2.0000      -0.264990        -7.2107 
+ 156   2.0000      -0.263725        -7.1763 
+ 157   2.0000      -0.262285        -7.1371 
+ 158   2.0000      -0.260792        -7.0965 
+ 159   2.0000      -0.259501        -7.0614 
+ 160   2.0000      -0.254233        -6.9180 
+ 161   2.0000      -0.253973        -6.9110 
+ 162   2.0000      -0.251514        -6.8440 
+ 163   2.0000      -0.246424        -6.7055 
+ 164   2.0000      -0.240565        -6.5461 
+ 165   2.0000      -0.239899        -6.5280 
+ 166   2.0000      -0.237249        -6.4559 
+ 167   2.0000      -0.235323        -6.4035 
+ 168   2.0000      -0.232584        -6.3289 
+ 169   2.0000      -0.220995        -6.0136 
+ 170   2.0000      -0.218284        -5.9398 
+ 171   2.0000      -0.212982        -5.7955 
+ 172   2.0000      -0.211111        -5.7446 
+ 173   2.0000      -0.199424        -5.4266 
+ 174   2.0000      -0.193049        -5.2531 
+ 175   0.0000      -0.043605        -1.1865 
+ 176   0.0000      -0.041865        -1.1392 
+ 177   0.0000      -0.030111        -0.8193 
+ 178   0.0000      -0.029840        -0.8120 
+ 179   0.0000       0.000160         0.0044 
+ 180   0.0000       0.002785         0.0758 
+ 181   0.0000       0.036119         0.9829 
+ 182   0.0000       0.043512         1.1840 
+ 183   0.0000       0.048748         1.3265 
+ 184   0.0000       0.058612         1.5949 
+ 185   0.0000       0.061011         1.6602 
+*Only the first 10 virtual orbitals were printed.
+
+                    ********************************
+                    * MULLIKEN POPULATION ANALYSIS *
+                    ********************************
+
+-----------------------
+MULLIKEN ATOMIC CHARGES
+-----------------------
+   0 P :    0.724595
+   1 C :   -0.265514
+   2 O :   -0.181265
+   3 C :    0.132454
+   4 O :   -0.235856
+   5 C :   -0.114448
+   6 O :   -0.155469
+   7 C :   -0.314946
+   8 C :   -0.418028
+   9 N :   -0.093729
+  10 C :    0.265374
+  11 N :   -0.456270
+  12 N :   -0.376649
+  13 C :   -0.121728
+  14 C :    0.106300
+  15 C :   -0.144321
+  16 O :   -0.450708
+  17 N :   -0.213787
+  18 C :   -0.033411
+  19 N :    0.516127
+  20 O :   -0.775683
+  21 O :   -0.743751
+  22 H :    0.170064
+  23 H :    0.180686
+  24 H :    0.182208
+  25 H :    0.192935
+  26 H :    0.226777
+  27 H :    0.173836
+  28 H :    0.307372
+  29 H :    0.312449
+  30 H :    0.318515
+  31 H :    0.180870
+  32 H :    0.166304
+  33 P :    0.635507
+  34 C :   -0.271521
+  35 O :   -0.197939
+  36 C :    0.058889
+  37 O :   -0.223609
+  38 C :   -0.071633
+  39 O :   -0.447436
+  40 C :   -0.270984
+  41 C :   -0.331299
+  42 N :   -0.093393
+  43 C :    0.280531
+  44 N :   -0.435827
+  45 N :   -0.408379
+  46 C :   -0.156488
+  47 C :    0.167343
+  48 C :   -0.175228
+  49 O :   -0.444923
+  50 N :   -0.192647
+  51 C :   -0.047782
+  52 N :    0.478480
+  53 O :   -0.730381
+  54 O :   -0.741804
+  55 H :    0.164965
+  56 H :    0.178591
+  57 H :    0.175375
+  58 H :    0.339622
+  59 H :    0.179000
+  60 H :    0.210619
+  61 H :    0.172372
+  62 H :    0.310590
+  63 H :    0.310222
+  64 H :    0.315750
+  65 H :    0.169360
+  66 H :    0.174806
+  67 O :   -0.496217
+  68 H :    0.354167
+Sum of atomic charges:   -2.0000000
+
+--------------------------------
+MULLIKEN REDUCED ORBITAL CHARGES
+--------------------------------
+  0 P s       :     5.151446  s :     5.151446
+      pz      :     2.841642  p :     8.458473
+      px      :     2.844660
+      py      :     2.772172
+      dz2     :     0.107686  d :     0.665485
+      dxz     :     0.111313
+      dyz     :     0.140888
+      dx2y2   :     0.138970
+      dxy     :     0.166628
+
+  1 C s       :     3.353856  s :     3.353856
+      pz      :     1.066574  p :     2.853609
+      px      :     0.736475
+      py      :     1.050560
+      dz2     :     0.013774  d :     0.058049
+      dxz     :     0.011594
+      dyz     :     0.003910
+      dx2y2   :     0.013390
+      dxy     :     0.015380
+
+  2 O s       :     3.683119  s :     3.683119
+      pz      :     1.721502  p :     4.511223
+      px      :     1.044214
+      py      :     1.745508
+      dz2     :    -0.005888  d :    -0.013077
+      dxz     :    -0.002514
+      dyz     :     0.003501
+      dx2y2   :    -0.012125
+      dxy     :     0.003948
+
+  3 C s       :     3.072915  s :     3.072915
+      pz      :     0.937534  p :     2.731486
+      px      :     1.050442
+      py      :     0.743510
+      dz2     :     0.014639  d :     0.063145
+      dxz     :     0.006689
+      dyz     :     0.012140
+      dx2y2   :     0.013249
+      dxy     :     0.016429
+
+  4 O s       :     3.737673  s :     3.737673
+      pz      :     1.530810  p :     4.465837
+      px      :     1.840894
+      py      :     1.094134
+      dz2     :     0.009203  d :     0.032346
+      dxz     :     0.000175
+      dyz     :     0.008236
+      dx2y2   :     0.002770
+      dxy     :     0.011963
+
+  5 C s       :     3.249868  s :     3.249868
+      pz      :     0.988823  p :     2.796263
+      px      :     0.756887
+      py      :     1.050553
+      dz2     :     0.016070  d :     0.068317
+      dxz     :     0.011879
+      dyz     :     0.006793
+      dx2y2   :     0.016176
+      dxy     :     0.017400
+
+  6 O s       :     3.688168  s :     3.688168
+      pz      :     1.362841  p :     4.485149
+      px      :     1.292843
+      py      :     1.829465
+      dz2     :    -0.003247  d :    -0.017848
+      dxz     :    -0.016572
+      dyz     :     0.000481
+      dx2y2   :    -0.002595
+      dxy     :     0.004085
+
+  7 C s       :     3.217396  s :     3.217396
+      pz      :     1.006500  p :     3.061782
+      px      :     1.100267
+      py      :     0.955015
+      dz2     :     0.008359  d :     0.035768
+      dxz     :     0.003490
+      dyz     :     0.010385
+      dx2y2   :     0.007618
+      dxy     :     0.005916
+
+  8 C s       :     3.509274  s :     3.509274
+      pz      :     0.839143  p :     2.825260
+      px      :     1.086905
+      py      :     0.899212
+      dz2     :     0.017839  d :     0.083494
+      dxz     :     0.011158
+      dyz     :     0.023341
+      dx2y2   :     0.010204
+      dxy     :     0.020951
+
+  9 N s       :     3.338797  s :     3.338797
+      pz      :     1.627080  p :     3.650722
+      px      :     0.894736
+      py      :     1.128907
+      dz2     :     0.011802  d :     0.104209
+      dxz     :     0.024082
+      dyz     :     0.013152
+      dx2y2   :     0.022198
+      dxy     :     0.032975
+
+ 10 C s       :     3.087198  s :     3.087198
+      pz      :     0.733135  p :     2.543269
+      px      :     0.937667
+      py      :     0.872467
+      dz2     :     0.006264  d :     0.104159
+      dxz     :     0.018267
+      dyz     :     0.018411
+      dx2y2   :     0.025265
+      dxy     :     0.035953
+
+ 11 N s       :     3.403912  s :     3.403912
+      pz      :     1.698655  p :     4.007353
+      px      :     1.112448
+      py      :     1.196249
+      dz2     :     0.005508  d :     0.045005
+      dxz     :     0.013511
+      dyz     :     0.007251
+      dx2y2   :     0.009039
+      dxy     :     0.009695
+
+ 12 N s       :     3.480418  s :     3.480418
+      pz      :     1.399224  p :     3.811254
+      px      :     1.270476
+      py      :     1.141554
+      dz2     :     0.012431  d :     0.084976
+      dxz     :     0.017134
+      dyz     :     0.014981
+      dx2y2   :     0.031375
+      dxy     :     0.009055
+
+ 13 C s       :     3.296612  s :     3.296612
+      pz      :     0.880221  p :     2.741939
+      px      :     0.870375
+      py      :     0.991343
+      dz2     :     0.005723  d :     0.083178
+      dxz     :     0.014631
+      dyz     :     0.012208
+      dx2y2   :     0.027407
+      dxy     :     0.023210
+
+ 14 C s       :     3.015455  s :     3.015455
+      pz      :     1.135156  p :     2.816204
+      px      :     0.954385
+      py      :     0.726663
+      dz2     :     0.004797  d :     0.062040
+      dxz     :     0.009244
+      dyz     :     0.006635
+      dx2y2   :     0.021624
+      dxy     :     0.019741
+
+ 15 C s       :     3.289297  s :     3.289297
+      pz      :     0.803752  p :     2.740538
+      px      :     0.867466
+      py      :     1.069320
+      dz2     :     0.006204  d :     0.114486
+      dxz     :     0.019837
+      dyz     :     0.014976
+      dx2y2   :     0.048040
+      dxy     :     0.025429
+
+ 16 O s       :     3.816161  s :     3.816161
+      pz      :     1.546174  p :     4.607993
+      px      :     1.493430
+      py      :     1.568390
+      dz2     :     0.004786  d :     0.026554
+      dxz     :     0.004952
+      dyz     :     0.003696
+      dx2y2   :     0.002403
+      dxy     :     0.010717
+
+ 17 N s       :     3.409462  s :     3.409462
+      pz      :     1.262131  p :     3.755323
+      px      :     1.519768
+      py      :     0.973423
+      dz2     :     0.006304  d :     0.049003
+      dxz     :     0.014103
+      dyz     :     0.007213
+      dx2y2   :     0.006821
+      dxy     :     0.014560
+
+ 18 C s       :     3.237210  s :     3.237210
+      pz      :     0.937970  p :     2.726880
+      px      :     0.851476
+      py      :     0.937434
+      dz2     :     0.004972  d :     0.069321
+      dxz     :     0.011361
+      dyz     :     0.008087
+      dx2y2   :     0.026403
+      dxy     :     0.018497
+
+ 19 N s       :     3.018491  s :     3.018491
+      pz      :     1.503914  p :     3.260384
+      px      :     0.932739
+      py      :     0.823732
+      dz2     :     0.017322  d :     0.204999
+      dxz     :     0.018148
+      dyz     :     0.042331
+      dx2y2   :     0.047005
+      dxy     :     0.080193
+
+ 20 O s       :     3.800548  s :     3.800548
+      pz      :     1.760019  p :     4.966404
+      px      :     1.746475
+      py      :     1.459910
+      dz2     :     0.004115  d :     0.008731
+      dxz     :     0.002306
+      dyz     :    -0.001043
+      dx2y2   :     0.004675
+      dxy     :    -0.001322
+
+ 21 O s       :     3.800473  s :     3.800473
+      pz      :     1.729684  p :     4.933828
+      px      :     1.521250
+      py      :     1.682895
+      dz2     :    -0.002102  d :     0.009450
+      dxz     :     0.004986
+      dyz     :     0.002717
+      dx2y2   :     0.000563
+      dxy     :     0.003286
+
+ 22 H s       :     0.812672  s :     0.812672
+      pz      :     0.003787  p :     0.017265
+      px      :     0.002767
+      py      :     0.010710
+
+ 23 H s       :     0.802263  s :     0.802263
+      pz      :     0.004363  p :     0.017050
+      px      :     0.009774
+      py      :     0.002913
+
+ 24 H s       :     0.800043  s :     0.800043
+      pz      :     0.004950  p :     0.017749
+      px      :     0.004282
+      py      :     0.008518
+
+ 25 H s       :     0.788199  s :     0.788199
+      pz      :     0.010243  p :     0.018866
+      px      :     0.004073
+      py      :     0.004551
+
+ 26 H s       :     0.755074  s :     0.755074
+      pz      :     0.003335  p :     0.018149
+      px      :     0.011184
+      py      :     0.003630
+
+ 27 H s       :     0.808568  s :     0.808568
+      pz      :     0.002618  p :     0.017596
+      px      :     0.011115
+      py      :     0.003863
+
+ 28 H s       :     0.660853  s :     0.660853
+      pz      :     0.008505  p :     0.031775
+      px      :     0.003548
+      py      :     0.019722
+
+ 29 H s       :     0.654986  s :     0.654986
+      pz      :     0.010144  p :     0.032564
+      px      :     0.013979
+      py      :     0.008442
+
+ 30 H s       :     0.648740  s :     0.648740
+      pz      :     0.009378  p :     0.032745
+      px      :     0.004085
+      py      :     0.019282
+
+ 31 H s       :     0.798814  s :     0.798814
+      pz      :     0.004186  p :     0.020316
+      px      :     0.005439
+      py      :     0.010692
+
+ 32 H s       :     0.816211  s :     0.816211
+      pz      :     0.011846  p :     0.017485
+      px      :     0.002361
+      py      :     0.003279
+
+ 33 P s       :     5.169793  s :     5.169793
+      pz      :     2.894654  p :     8.540448
+      px      :     2.827982
+      py      :     2.817812
+      dz2     :     0.108324  d :     0.654252
+      dxz     :     0.087444
+      dyz     :     0.151651
+      dx2y2   :     0.165629
+      dxy     :     0.141204
+
+ 34 C s       :     3.355673  s :     3.355673
+      pz      :     0.947574  p :     2.858012
+      px      :     0.889410
+      py      :     1.021028
+      dz2     :     0.014270  d :     0.057836
+      dxz     :     0.013781
+      dyz     :     0.006394
+      dx2y2   :     0.008504
+      dxy     :     0.014888
+
+ 35 O s       :     3.678106  s :     3.678106
+      pz      :     1.602923  p :     4.515561
+      px      :     1.347564
+      py      :     1.565075
+      dz2     :     0.000364  d :     0.004272
+      dxz     :     0.005010
+      dyz     :     0.001305
+      dx2y2   :    -0.000243
+      dxy     :    -0.002164
+
+ 36 C s       :     3.117973  s :     3.117973
+      pz      :     0.981109  p :     2.759141
+      px      :     0.983485
+      py      :     0.794548
+      dz2     :     0.012926  d :     0.063997
+      dxz     :     0.010166
+      dyz     :     0.009509
+      dx2y2   :     0.015522
+      dxy     :     0.015873
+
+ 37 O s       :     3.730432  s :     3.730432
+      pz      :     1.516648  p :     4.462729
+      px      :     1.643107
+      py      :     1.302974
+      dz2     :     0.007305  d :     0.030448
+      dxz     :     0.002771
+      dyz     :     0.005703
+      dx2y2   :     0.006376
+      dxy     :     0.008293
+
+ 38 C s       :     3.264732  s :     3.264732
+      pz      :     0.964835  p :     2.737423
+      px      :     0.761088
+      py      :     1.011500
+      dz2     :     0.014185  d :     0.069478
+      dxz     :     0.011473
+      dyz     :     0.008368
+      dx2y2   :     0.017632
+      dxy     :     0.017821
+
+ 39 O s       :     3.752031  s :     3.752031
+      pz      :     1.449063  p :     4.672123
+      px      :     1.436020
+      py      :     1.787040
+      dz2     :     0.009336  d :     0.023282
+      dxz     :     0.003658
+      dyz     :     0.003847
+      dx2y2   :     0.002398
+      dxy     :     0.004043
+
+ 40 C s       :     3.203382  s :     3.203382
+      pz      :     0.969805  p :     3.032698
+      px      :     1.031397
+      py      :     1.031495
+      dz2     :     0.006303  d :     0.034904
+      dxz     :     0.005782
+      dyz     :     0.010419
+      dx2y2   :     0.003679
+      dxy     :     0.008721
+
+ 41 C s       :     3.473401  s :     3.473401
+      pz      :     0.846805  p :     2.776209
+      px      :     0.920144
+      py      :     1.009259
+      dz2     :     0.017886  d :     0.081690
+      dxz     :     0.014474
+      dyz     :     0.018478
+      dx2y2   :     0.016633
+      dxy     :     0.014218
+
+ 42 N s       :     3.329741  s :     3.329741
+      pz      :     1.619736  p :     3.662513
+      px      :     0.955891
+      py      :     1.086885
+      dz2     :     0.011091  d :     0.101140
+      dxz     :     0.015945
+      dyz     :     0.016489
+      dx2y2   :     0.036859
+      dxy     :     0.020757
+
+ 43 C s       :     3.037206  s :     3.037206
+      pz      :     0.790786  p :     2.577663
+      px      :     0.910307
+      py      :     0.876569
+      dz2     :     0.005997  d :     0.104601
+      dxz     :     0.016316
+      dyz     :     0.020686
+      dx2y2   :     0.034844
+      dxy     :     0.026757
+
+ 44 N s       :     3.405721  s :     3.405721
+      pz      :     1.682771  p :     3.990257
+      px      :     1.211461
+      py      :     1.096026
+      dz2     :     0.004233  d :     0.039848
+      dxz     :     0.005432
+      dyz     :     0.011032
+      dx2y2   :     0.009548
+      dxy     :     0.009603
+
+ 45 N s       :     3.494749  s :     3.494749
+      pz      :     1.402248  p :     3.830785
+      px      :     1.484890
+      py      :     0.943648
+      dz2     :     0.010140  d :     0.082845
+      dxz     :     0.018751
+      dyz     :     0.014128
+      dx2y2   :     0.008398
+      dxy     :     0.031429
+
+ 46 C s       :     3.288580  s :     3.288580
+      pz      :     0.890125  p :     2.784842
+      px      :     0.827774
+      py      :     1.066943
+      dz2     :     0.005480  d :     0.083066
+      dxz     :     0.010889
+      dyz     :     0.016027
+      dx2y2   :     0.026583
+      dxy     :     0.024088
+
+ 47 C s       :     2.984814  s :     2.984814
+      pz      :     1.136313  p :     2.785873
+      px      :     0.765341
+      py      :     0.884219
+      dz2     :     0.004834  d :     0.061969
+      dxz     :     0.005912
+      dyz     :     0.009622
+      dx2y2   :     0.021496
+      dxy     :     0.020105
+
+ 48 C s       :     3.324991  s :     3.324991
+      pz      :     0.793602  p :     2.735344
+      px      :     0.840300
+      py      :     1.101442
+      dz2     :     0.005614  d :     0.114893
+      dxz     :     0.025391
+      dyz     :     0.009787
+      dx2y2   :     0.023065
+      dxy     :     0.051035
+
+ 49 O s       :     3.817315  s :     3.817315
+      pz      :     1.543181  p :     4.598905
+      px      :     1.267093
+      py      :     1.788630
+      dz2     :     0.005325  d :     0.028704
+      dxz     :     0.008177
+      dyz     :     0.002309
+      dx2y2   :     0.011023
+      dxy     :     0.001870
+
+ 50 N s       :     3.410258  s :     3.410258
+      pz      :     1.270068  p :     3.731249
+      px      :     1.471300
+      py      :     0.989881
+      dz2     :     0.007403  d :     0.051141
+      dxz     :     0.020408
+      dyz     :     0.002512
+      dx2y2   :     0.007917
+      dxy     :     0.012901
+
+ 51 C s       :     3.241817  s :     3.241817
+      pz      :     0.923480  p :     2.736752
+      px      :     0.834780
+      py      :     0.978492
+      dz2     :     0.004750  d :     0.069213
+      dxz     :     0.014617
+      dyz     :     0.004741
+      dx2y2   :     0.020645
+      dxy     :     0.024460
+
+ 52 N s       :     3.030162  s :     3.030162
+      pz      :     1.522417  p :     3.288746
+      px      :     0.841169
+      py      :     0.925159
+      dz2     :     0.016234  d :     0.202613
+      dxz     :     0.033847
+      dyz     :     0.029811
+      dx2y2   :     0.070886
+      dxy     :     0.051835
+
+ 53 O s       :     3.820857  s :     3.820857
+      pz      :     1.749598  p :     4.898999
+      px      :     1.649649
+      py      :     1.499753
+      dz2     :     0.003628  d :     0.010524
+      dxz     :     0.000253
+      dyz     :     0.001512
+      dx2y2   :     0.002047
+      dxy     :     0.003083
+
+ 54 O s       :     3.839951  s :     3.839951
+      pz      :     1.603243  p :     4.886925
+      px      :     1.549571
+      py      :     1.734111
+      dz2     :     0.001321  d :     0.014928
+      dxz     :     0.006929
+      dyz     :     0.002307
+      dx2y2   :     0.003504
+      dxy     :     0.000866
+
+ 55 H s       :     0.817854  s :     0.817854
+      pz      :     0.002736  p :     0.017181
+      px      :     0.006612
+      py      :     0.007832
+
+ 56 H s       :     0.804265  s :     0.804265
+      pz      :     0.005641  p :     0.017145
+      px      :     0.009091
+      py      :     0.002413
+
+ 57 H s       :     0.807357  s :     0.807357
+      pz      :     0.005048  p :     0.017268
+      px      :     0.002355
+      py      :     0.009865
+
+ 58 H s       :     0.616582  s :     0.616582
+      pz      :     0.022733  p :     0.043796
+      px      :     0.009267
+      py      :     0.011796
+
+ 59 H s       :     0.802880  s :     0.802880
+      pz      :     0.008264  p :     0.018120
+      px      :     0.003902
+      py      :     0.005954
+
+ 60 H s       :     0.771307  s :     0.771307
+      pz      :     0.003929  p :     0.018074
+      px      :     0.008089
+      py      :     0.006056
+
+ 61 H s       :     0.809957  s :     0.809957
+      pz      :     0.002504  p :     0.017670
+      px      :     0.005130
+      py      :     0.010036
+
+ 62 H s       :     0.657660  s :     0.657660
+      pz      :     0.008417  p :     0.031750
+      px      :     0.008187
+      py      :     0.015147
+
+ 63 H s       :     0.657143  s :     0.657143
+      pz      :     0.009373  p :     0.032635
+      px      :     0.019241
+      py      :     0.004021
+
+ 64 H s       :     0.651427  s :     0.651427
+      pz      :     0.010147  p :     0.032823
+      px      :     0.008349
+      py      :     0.014327
+
+ 65 H s       :     0.812984  s :     0.812984
+      pz      :     0.010398  p :     0.017656
+      px      :     0.003907
+      py      :     0.003351
+
+ 66 H s       :     0.804047  s :     0.804047
+      pz      :     0.004252  p :     0.021147
+      px      :     0.002478
+      py      :     0.014417
+
+ 67 O s       :     3.717285  s :     3.717285
+      pz      :     1.487003  p :     4.765033
+      px      :     1.801351
+      py      :     1.476679
+      dz2     :     0.001039  d :     0.013899
+      dxz     :    -0.000437
+      dyz     :     0.000075
+      dx2y2   :     0.008782
+      dxy     :     0.004441
+
+ 68 H s       :     0.602450  s :     0.602450
+      pz      :     0.009452  p :     0.043383
+      px      :     0.012156
+      py      :     0.021775
+
+
+
+                     *******************************
+                     * LOEWDIN POPULATION ANALYSIS *
+                     *******************************
+
+----------------------
+LOEWDIN ATOMIC CHARGES
+----------------------
+   0 P :    0.561409
+   1 C :    0.057206
+   2 O :   -0.603917
+   3 C :    0.130069
+   4 O :   -0.656138
+   5 C :    0.131056
+   6 O :   -0.610058
+   7 C :   -0.188028
+   8 C :    0.290236
+   9 N :   -0.444083
+  10 C :    0.434614
+  11 N :   -0.412034
+  12 N :   -0.514672
+  13 C :    0.366385
+  14 C :    0.148625
+  15 C :    0.360040
+  16 O :   -0.514545
+  17 N :   -0.560187
+  18 C :    0.262809
+  19 N :   -0.600685
+  20 O :   -0.600634
+  21 O :   -0.604399
+  22 H :    0.190486
+  23 H :    0.205142
+  24 H :    0.197812
+  25 H :    0.192008
+  26 H :    0.193224
+  27 H :    0.217949
+  28 H :    0.308321
+  29 H :    0.284264
+  30 H :    0.282685
+  31 H :    0.220210
+  32 H :    0.187846
+  33 P :    0.652706
+  34 C :    0.059239
+  35 O :   -0.616910
+  36 C :    0.125946
+  37 O :   -0.659366
+  38 C :    0.105852
+  39 O :   -0.596425
+  40 C :   -0.192542
+  41 C :    0.295624
+  42 N :   -0.444690
+  43 C :    0.433486
+  44 N :   -0.412543
+  45 N :   -0.521912
+  46 C :    0.365218
+  47 C :    0.150946
+  48 C :    0.359618
+  49 O :   -0.509996
+  50 N :   -0.553799
+  51 C :    0.253471
+  52 N :   -0.604728
+  53 O :   -0.614375
+  54 O :   -0.596832
+  55 H :    0.186425
+  56 H :    0.204309
+  57 H :    0.190509
+  58 H :    0.285670
+  59 H :    0.186309
+  60 H :    0.192728
+  61 H :    0.217224
+  62 H :    0.308890
+  63 H :    0.284343
+  64 H :    0.282849
+  65 H :    0.195515
+  66 H :    0.223374
+  67 O :   -0.445984
+  68 H :    0.296834
+
+-------------------------------
+LOEWDIN REDUCED ORBITAL CHARGES
+-------------------------------
+  0 P s       :     4.464504  s :     4.464504
+      pz      :     2.676487  p :     8.095831
+      px      :     2.689922
+      py      :     2.729422
+      dz2     :     0.401595  d :     1.878256
+      dxz     :     0.334190
+      dyz     :     0.321139
+      dx2y2   :     0.404047
+      dxy     :     0.417284
+
+  1 C s       :     2.856773  s :     2.856773
+      pz      :     1.057800  p :     2.958682
+      px      :     0.858300
+      py      :     1.042582
+      dz2     :     0.032216  d :     0.127338
+      dxz     :     0.024522
+      dyz     :     0.007591
+      dx2y2   :     0.029408
+      dxy     :     0.033601
+
+  2 O s       :     3.449816  s :     3.449816
+      pz      :     1.678829  p :     4.723394
+      px      :     1.338080
+      py      :     1.706485
+      dz2     :     0.070891  d :     0.430707
+      dxz     :     0.101636
+      dyz     :     0.027000
+      dx2y2   :     0.116918
+      dxy     :     0.114262
+
+  3 C s       :     2.827347  s :     2.827347
+      pz      :     1.002618  p :     2.911574
+      px      :     1.045767
+      py      :     0.863189
+      dz2     :     0.031770  d :     0.131011
+      dxz     :     0.012574
+      dyz     :     0.024009
+      dx2y2   :     0.026912
+      dxy     :     0.035745
+
+  4 O s       :     3.490900  s :     3.490900
+      pz      :     1.585895  p :     4.699856
+      px      :     1.811976
+      py      :     1.301985
+      dz2     :     0.107895  d :     0.465382
+      dxz     :     0.043934
+      dyz     :     0.122744
+      dx2y2   :     0.088575
+      dxy     :     0.102233
+
+  5 C s       :     2.815723  s :     2.815723
+      pz      :     1.003504  p :     2.909025
+      px      :     0.854113
+      py      :     1.051408
+      dz2     :     0.035189  d :     0.144196
+      dxz     :     0.024979
+      dyz     :     0.012684
+      dx2y2   :     0.033668
+      dxy     :     0.037676
+
+  6 O s       :     3.438925  s :     3.438925
+      pz      :     1.550564  p :     4.731574
+      px      :     1.427859
+      py      :     1.753151
+      dz2     :     0.111701  d :     0.439558
+      dxz     :     0.115757
+      dyz     :     0.049119
+      dx2y2   :     0.070334
+      dxy     :     0.092647
+
+  7 C s       :     2.916685  s :     2.916685
+      pz      :     1.058723  p :     3.195831
+      px      :     1.109167
+      py      :     1.027941
+      dz2     :     0.018482  d :     0.075512
+      dxz     :     0.006817
+      dyz     :     0.021124
+      dx2y2   :     0.017003
+      dxy     :     0.012086
+
+  8 C s       :     2.747904  s :     2.747904
+      pz      :     0.913021  p :     2.785327
+      px      :     0.993979
+      py      :     0.878327
+      dz2     :     0.037579  d :     0.176533
+      dxz     :     0.019293
+      dyz     :     0.052411
+      dx2y2   :     0.022522
+      dxy     :     0.044729
+
+  9 N s       :     3.088939  s :     3.088939
+      pz      :     1.516536  p :     3.888548
+      px      :     1.163528
+      py      :     1.208484
+      dz2     :     0.059740  d :     0.466595
+      dxz     :     0.092917
+      dyz     :     0.030279
+      dx2y2   :     0.157115
+      dxy     :     0.126544
+
+ 10 C s       :     2.673711  s :     2.673711
+      pz      :     0.772026  p :     2.671501
+      px      :     0.924209
+      py      :     0.975266
+      dz2     :     0.014881  d :     0.220174
+      dxz     :     0.034519
+      dyz     :     0.034845
+      dx2y2   :     0.057200
+      dxy     :     0.078729
+
+ 11 N s       :     3.119725  s :     3.119725
+      pz      :     1.604821  p :     4.025596
+      px      :     1.196526
+      py      :     1.224249
+      dz2     :     0.032673  d :     0.266712
+      dxz     :     0.046316
+      dyz     :     0.022902
+      dx2y2   :     0.092912
+      dxy     :     0.071909
+
+ 12 N s       :     3.202395  s :     3.202395
+      pz      :     1.325889  p :     3.898417
+      px      :     1.356208
+      py      :     1.216319
+      dz2     :     0.049882  d :     0.413861
+      dxz     :     0.063739
+      dyz     :     0.062198
+      dx2y2   :     0.120892
+      dxy     :     0.117151
+
+ 13 C s       :     2.695668  s :     2.695668
+      pz      :     0.846235  p :     2.761153
+      px      :     0.996813
+      py      :     0.918105
+      dz2     :     0.012413  d :     0.176795
+      dxz     :     0.027255
+      dyz     :     0.023536
+      dx2y2   :     0.060879
+      dxy     :     0.052711
+
+ 14 C s       :     2.753406  s :     2.753406
+      pz      :     1.028091  p :     2.969944
+      px      :     0.967672
+      py      :     0.974181
+      dz2     :     0.009669  d :     0.128024
+      dxz     :     0.017886
+      dyz     :     0.010505
+      dx2y2   :     0.046168
+      dxy     :     0.043796
+
+ 15 C s       :     2.718469  s :     2.718469
+      pz      :     0.770900  p :     2.678938
+      px      :     0.925106
+      py      :     0.982933
+      dz2     :     0.015781  d :     0.242552
+      dxz     :     0.037896
+      dyz     :     0.026804
+      dx2y2   :     0.103233
+      dxy     :     0.058837
+
+ 16 O s       :     3.554850  s :     3.554850
+      pz      :     1.526896  p :     4.754602
+      px      :     1.579140
+      py      :     1.648565
+      dz2     :     0.026027  d :     0.205093
+      dxz     :     0.032174
+      dyz     :     0.023132
+      dx2y2   :     0.066514
+      dxy     :     0.057247
+
+ 17 N s       :     3.242808  s :     3.242808
+      pz      :     1.217896  p :     3.874425
+      px      :     1.471048
+      py      :     1.185480
+      dz2     :     0.046712  d :     0.442954
+      dxz     :     0.052060
+      dyz     :     0.097606
+      dx2y2   :     0.122901
+      dxy     :     0.123676
+
+ 18 C s       :     2.766454  s :     2.766454
+      pz      :     0.865055  p :     2.819250
+      px      :     0.917991
+      py      :     1.036204
+      dz2     :     0.011051  d :     0.151487
+      dxz     :     0.022216
+      dyz     :     0.013610
+      dx2y2   :     0.059898
+      dxy     :     0.044712
+
+ 19 N s       :     3.064493  s :     3.064493
+      pz      :     1.441761  p :     3.817821
+      px      :     1.196856
+      py      :     1.179204
+      dz2     :     0.080037  d :     0.718371
+      dxz     :     0.098888
+      dyz     :     0.125561
+      dx2y2   :     0.213633
+      dxy     :     0.200252
+
+ 20 O s       :     3.567399  s :     3.567399
+      pz      :     1.650974  p :     4.861999
+      px      :     1.651443
+      py      :     1.559582
+      dz2     :     0.024359  d :     0.171236
+      dxz     :     0.007566
+      dyz     :     0.045252
+      dx2y2   :     0.048273
+      dxy     :     0.045786
+
+ 21 O s       :     3.571949  s :     3.571949
+      pz      :     1.655383  p :     4.866073
+      px      :     1.572607
+      py      :     1.638084
+      dz2     :     0.037770  d :     0.166377
+      dxz     :     0.035879
+      dyz     :     0.017692
+      dx2y2   :     0.038030
+      dxy     :     0.037006
+
+ 22 H s       :     0.768232  s :     0.768232
+      pz      :     0.009272  p :     0.041282
+      px      :     0.006208
+      py      :     0.025802
+
+ 23 H s       :     0.754011  s :     0.754011
+      pz      :     0.010171  p :     0.040847
+      px      :     0.024027
+      py      :     0.006649
+
+ 24 H s       :     0.759724  s :     0.759724
+      pz      :     0.012163  p :     0.042463
+      px      :     0.009562
+      py      :     0.020738
+
+ 25 H s       :     0.761474  s :     0.761474
+      pz      :     0.025736  p :     0.046518
+      px      :     0.010013
+      py      :     0.010770
+
+ 26 H s       :     0.762071  s :     0.762071
+      pz      :     0.007641  p :     0.044705
+      px      :     0.028783
+      py      :     0.008281
+
+ 27 H s       :     0.742003  s :     0.742003
+      pz      :     0.006130  p :     0.040047
+      px      :     0.024575
+      py      :     0.009342
+
+ 28 H s       :     0.606653  s :     0.606653
+      pz      :     0.020876  p :     0.085025
+      px      :     0.009655
+      py      :     0.054494
+
+ 29 H s       :     0.628566  s :     0.628566
+      pz      :     0.025915  p :     0.087170
+      px      :     0.038451
+      py      :     0.022803
+
+ 30 H s       :     0.629502  s :     0.629502
+      pz      :     0.023775  p :     0.087813
+      px      :     0.011273
+      py      :     0.052764
+
+ 31 H s       :     0.737589  s :     0.737589
+      pz      :     0.008897  p :     0.042201
+      px      :     0.011261
+      py      :     0.022043
+
+ 32 H s       :     0.771251  s :     0.771251
+      pz      :     0.028158  p :     0.040904
+      px      :     0.005472
+      py      :     0.007273
+
+ 33 P s       :     4.466709  s :     4.466709
+      pz      :     2.676762  p :     8.069160
+      px      :     2.689921
+      py      :     2.702477
+      dz2     :     0.398880  d :     1.811426
+      dxz     :     0.335975
+      dyz     :     0.305714
+      dx2y2   :     0.345700
+      dxy     :     0.425157
+
+ 34 C s       :     2.855912  s :     2.855912
+      pz      :     0.973892  p :     2.957863
+      px      :     0.952393
+      py      :     1.031578
+      dz2     :     0.033629  d :     0.126987
+      dxz     :     0.030935
+      dyz     :     0.011637
+      dx2y2   :     0.016013
+      dxy     :     0.034773
+
+ 35 O s       :     3.446230  s :     3.446230
+      pz      :     1.597841  p :     4.724703
+      px      :     1.495850
+      py      :     1.631012
+      dz2     :     0.089825  d :     0.445977
+      dxz     :     0.102991
+      dyz     :     0.055276
+      dx2y2   :     0.093741
+      dxy     :     0.104143
+
+ 36 C s       :     2.827141  s :     2.827141
+      pz      :     1.020525  p :     2.914397
+      px      :     0.981850
+      py      :     0.912022
+      dz2     :     0.028189  d :     0.132516
+      dxz     :     0.021578
+      dyz     :     0.017449
+      dx2y2   :     0.032681
+      dxy     :     0.032619
+
+ 37 O s       :     3.491777  s :     3.491777
+      pz      :     1.575571  p :     4.705396
+      px      :     1.666439
+      py      :     1.463386
+      dz2     :     0.105673  d :     0.462194
+      dxz     :     0.065448
+      dyz     :     0.104247
+      dx2y2   :     0.091627
+      dxy     :     0.095198
+
+ 38 C s       :     2.824336  s :     2.824336
+      pz      :     1.010141  p :     2.924148
+      px      :     0.893225
+      py      :     1.020782
+      dz2     :     0.030324  d :     0.145664
+      dxz     :     0.022368
+      dyz     :     0.017890
+      dx2y2   :     0.037451
+      dxy     :     0.037631
+
+ 39 O s       :     3.507936  s :     3.507936
+      pz      :     1.496873  p :     4.815885
+      px      :     1.525855
+      py      :     1.793156
+      dz2     :     0.058090  d :     0.272604
+      dxz     :     0.059627
+      dyz     :     0.024540
+      dx2y2   :     0.065313
+      dxy     :     0.065034
+
+ 40 C s       :     2.925365  s :     2.925365
+      pz      :     1.047870  p :     3.194006
+      px      :     1.067451
+      py      :     1.078684
+      dz2     :     0.012881  d :     0.073171
+      dxz     :     0.011583
+      dyz     :     0.022394
+      dx2y2   :     0.007061
+      dxy     :     0.019252
+
+ 41 C s       :     2.751520  s :     2.751520
+      pz      :     0.911575  p :     2.779844
+      px      :     0.884316
+      py      :     0.983953
+      dz2     :     0.038348  d :     0.173012
+      dxz     :     0.026708
+      dyz     :     0.040989
+      dx2y2   :     0.034798
+      dxy     :     0.032169
+
+ 42 N s       :     3.088382  s :     3.088382
+      pz      :     1.520635  p :     3.889500
+      px      :     1.155161
+      py      :     1.213703
+      dz2     :     0.059743  d :     0.466809
+      dxz     :     0.072275
+      dyz     :     0.049277
+      dx2y2   :     0.132941
+      dxy     :     0.152572
+
+ 43 C s       :     2.673367  s :     2.673367
+      pz      :     0.773286  p :     2.672467
+      px      :     0.936904
+      py      :     0.962277
+      dz2     :     0.014575  d :     0.220680
+      dxz     :     0.030024
+      dyz     :     0.038906
+      dx2y2   :     0.076039
+      dxy     :     0.061136
+
+ 44 N s       :     3.116927  s :     3.116927
+      pz      :     1.609339  p :     4.032353
+      px      :     1.226371
+      py      :     1.196643
+      dz2     :     0.030613  d :     0.263264
+      dxz     :     0.018434
+      dyz     :     0.048977
+      dx2y2   :     0.088615
+      dxy     :     0.076625
+
+ 45 N s       :     3.203975  s :     3.203975
+      pz      :     1.334410  p :     3.907344
+      px      :     1.473122
+      py      :     1.099812
+      dz2     :     0.049538  d :     0.410593
+      dxz     :     0.036509
+      dyz     :     0.086564
+      dx2y2   :     0.115760
+      dxy     :     0.122221
+
+ 46 C s       :     2.696255  s :     2.696255
+      pz      :     0.845176  p :     2.762245
+      px      :     0.986803
+      py      :     0.930266
+      dz2     :     0.011931  d :     0.176283
+      dxz     :     0.020616
+      dyz     :     0.029990
+      dx2y2   :     0.060488
+      dxy     :     0.053259
+
+ 47 C s       :     2.752998  s :     2.752998
+      pz      :     1.026947  p :     2.967977
+      px      :     0.968252
+      py      :     0.972778
+      dz2     :     0.009837  d :     0.128079
+      dxz     :     0.010246
+      dyz     :     0.017473
+      dx2y2   :     0.047406
+      dxy     :     0.043118
+
+ 48 C s       :     2.717500  s :     2.717500
+      pz      :     0.767682  p :     2.679521
+      px      :     0.970285
+      py      :     0.941555
+      dz2     :     0.014907  d :     0.243361
+      dxz     :     0.047275
+      dyz     :     0.017542
+      dx2y2   :     0.053660
+      dxy     :     0.109978
+
+ 49 O s       :     3.553380  s :     3.553380
+      pz      :     1.522311  p :     4.748300
+      px      :     1.458586
+      py      :     1.767403
+      dz2     :     0.026356  d :     0.208316
+      dxz     :     0.049175
+      dyz     :     0.007269
+      dx2y2   :     0.056008
+      dxy     :     0.069508
+
+ 50 N s       :     3.238723  s :     3.238723
+      pz      :     1.211595  p :     3.865850
+      px      :     1.445531
+      py      :     1.208724
+      dz2     :     0.048125  d :     0.449225
+      dxz     :     0.046456
+      dyz     :     0.104503
+      dx2y2   :     0.124547
+      dxy     :     0.125594
+
+ 51 C s       :     2.767130  s :     2.767130
+      pz      :     0.863366  p :     2.827853
+      px      :     0.948122
+      py      :     1.016365
+      dz2     :     0.010816  d :     0.151545
+      dxz     :     0.028933
+      dyz     :     0.006539
+      dx2y2   :     0.049373
+      dxy     :     0.055885
+
+ 52 N s       :     3.068140  s :     3.068140
+      pz      :     1.442569  p :     3.817021
+      px      :     1.179928
+      py      :     1.194524
+      dz2     :     0.078985  d :     0.719568
+      dxz     :     0.103989
+      dyz     :     0.119144
+      dx2y2   :     0.203055
+      dxy     :     0.214395
+
+ 53 O s       :     3.594782  s :     3.594782
+      pz      :     1.669555  p :     4.865821
+      px      :     1.632207
+      py      :     1.564059
+      dz2     :     0.020442  d :     0.153772
+      dxz     :     0.016969
+      dyz     :     0.029336
+      dx2y2   :     0.040031
+      dxy     :     0.046994
+
+ 54 O s       :     3.588265  s :     3.588265
+      pz      :     1.595019  p :     4.844734
+      px      :     1.587247
+      py      :     1.662468
+      dz2     :     0.035282  d :     0.163832
+      dxz     :     0.049251
+      dyz     :     0.020444
+      dx2y2   :     0.025295
+      dxy     :     0.033560
+
+ 55 H s       :     0.772516  s :     0.772516
+      pz      :     0.006418  p :     0.041058
+      px      :     0.015422
+      py      :     0.019218
+
+ 56 H s       :     0.755177  s :     0.755177
+      pz      :     0.013314  p :     0.040515
+      px      :     0.021323
+      py      :     0.005878
+
+ 57 H s       :     0.767639  s :     0.767639
+      pz      :     0.012245  p :     0.041852
+      px      :     0.005898
+      py      :     0.023709
+
+ 58 H s       :     0.590436  s :     0.590436
+      pz      :     0.068700  p :     0.123894
+      px      :     0.024477
+      py      :     0.030718
+
+ 59 H s       :     0.769454  s :     0.769454
+      pz      :     0.020316  p :     0.044237
+      px      :     0.009206
+      py      :     0.014716
+
+ 60 H s       :     0.762240  s :     0.762240
+      pz      :     0.009239  p :     0.045033
+      px      :     0.021166
+      py      :     0.014628
+
+ 61 H s       :     0.742869  s :     0.742869
+      pz      :     0.006071  p :     0.039907
+      px      :     0.010276
+      py      :     0.023559
+
+ 62 H s       :     0.606233  s :     0.606233
+      pz      :     0.020579  p :     0.084877
+      px      :     0.022228
+      py      :     0.042069
+
+ 63 H s       :     0.628414  s :     0.628414
+      pz      :     0.023351  p :     0.087244
+      px      :     0.053008
+      py      :     0.010885
+
+ 64 H s       :     0.629281  s :     0.629281
+      pz      :     0.025532  p :     0.087870
+      px      :     0.023186
+      py      :     0.039152
+
+ 65 H s       :     0.762790  s :     0.762790
+      pz      :     0.024374  p :     0.041695
+      px      :     0.010047
+      py      :     0.007274
+
+ 66 H s       :     0.732993  s :     0.732993
+      pz      :     0.009024  p :     0.043633
+      px      :     0.005059
+      py      :     0.029550
+
+ 67 O s       :     3.475191  s :     3.475191
+      pz      :     1.567273  p :     4.761766
+      px      :     1.719460
+      py      :     1.475033
+      dz2     :     0.063710  d :     0.209027
+      dxz     :     0.045944
+      dyz     :     0.055816
+      dx2y2   :     0.029466
+      dxy     :     0.014091
+
+ 68 H s       :     0.581833  s :     0.581833
+      pz      :     0.025150  p :     0.121332
+      px      :     0.031326
+      py      :     0.064856
+
+
+
+                      *****************************
+                      * MAYER POPULATION ANALYSIS *
+                      *****************************
+
+  NA   - Mulliken gross atomic population
+  ZA   - Total nuclear charge
+  QA   - Mulliken gross atomic charge
+  VA   - Mayer's total valence
+  BVA  - Mayer's bonded valence
+  FA   - Mayer's free valence
+
+  ATOM       NA         ZA         QA         VA         BVA        FA
+  0 P     14.2754    15.0000     0.7246     5.4129     5.4129     0.0000
+  1 C      6.2655     6.0000    -0.2655     3.9820     3.9820    -0.0000
+  2 O      8.1813     8.0000    -0.1813     1.4507     1.4507     0.0000
+  3 C      5.8675     6.0000     0.1325     3.4340     3.4340    -0.0000
+  4 O      8.2359     8.0000    -0.2359     1.8461     1.8461    -0.0000
+  5 C      6.1144     6.0000    -0.1144     3.4228     3.4228    -0.0000
+  6 O      8.1555     8.0000    -0.1555     1.4255     1.4255     0.0000
+  7 C      6.3149     6.0000    -0.3149     3.5846     3.5846    -0.0000
+  8 C      6.4180     6.0000    -0.4180     3.9772     3.9772    -0.0000
+  9 N      7.0937     7.0000    -0.0937     3.1472     3.1472    -0.0000
+ 10 C      5.7346     6.0000     0.2654     4.1117     4.1117     0.0000
+ 11 N      7.4563     7.0000    -0.4563     3.1181     3.1181     0.0000
+ 12 N      7.3766     7.0000    -0.3766     3.0276     3.0276     0.0000
+ 13 C      6.1217     6.0000    -0.1217     4.1479     4.1479     0.0000
+ 14 C      5.8937     6.0000     0.1063     3.4774     3.4774     0.0000
+ 15 C      6.1443     6.0000    -0.1443     4.2598     4.2598    -0.0000
+ 16 O      8.4507     8.0000    -0.4507     2.0357     2.0357    -0.0000
+ 17 N      7.2138     7.0000    -0.2138     3.0371     3.0371    -0.0000
+ 18 C      6.0334     6.0000    -0.0334     3.8958     3.8958    -0.0000
+ 19 N      6.4839     7.0000     0.5161     3.3366     3.3366     0.0000
+ 20 O      8.7757     8.0000    -0.7757     1.5622     1.5622     0.0000
+ 21 O      8.7438     8.0000    -0.7438     1.5806     1.5806     0.0000
+ 22 H      0.8299     1.0000     0.1701     0.9454     0.9454    -0.0000
+ 23 H      0.8193     1.0000     0.1807     0.9453     0.9453    -0.0000
+ 24 H      0.8178     1.0000     0.1822     0.9528     0.9528    -0.0000
+ 25 H      0.8071     1.0000     0.1929     0.9549     0.9549    -0.0000
+ 26 H      0.7732     1.0000     0.2268     0.9380     0.9380    -0.0000
+ 27 H      0.8262     1.0000     0.1738     0.9380     0.9380    -0.0000
+ 28 H      0.6926     1.0000     0.3074     0.8992     0.8992    -0.0000
+ 29 H      0.6876     1.0000     0.3124     0.9069     0.9069     0.0000
+ 30 H      0.6815     1.0000     0.3185     0.9005     0.9005    -0.0000
+ 31 H      0.8191     1.0000     0.1809     0.9612     0.9612    -0.0000
+ 32 H      0.8337     1.0000     0.1663     0.9484     0.9484    -0.0000
+ 33 P     14.3645    15.0000     0.6355     5.3698     5.3698    -0.0000
+ 34 C      6.2715     6.0000    -0.2715     3.9191     3.9191     0.0000
+ 35 O      8.1979     8.0000    -0.1979     1.5389     1.5389    -0.0000
+ 36 C      5.9411     6.0000     0.0589     3.4995     3.4995     0.0000
+ 37 O      8.2236     8.0000    -0.2236     1.8316     1.8316     0.0000
+ 38 C      6.0716     6.0000    -0.0716     3.6595     3.6595     0.0000
+ 39 O      8.4474     8.0000    -0.4474     1.8734     1.8734    -0.0000
+ 40 C      6.2710     6.0000    -0.2710     3.5896     3.5896     0.0000
+ 41 C      6.3313     6.0000    -0.3313     3.8926     3.8926     0.0000
+ 42 N      7.0934     7.0000    -0.0934     3.1535     3.1535    -0.0000
+ 43 C      5.7195     6.0000     0.2805     4.1162     4.1162    -0.0000
+ 44 N      7.4358     7.0000    -0.4358     3.1375     3.1375     0.0000
+ 45 N      7.4084     7.0000    -0.4084     3.0291     3.0291     0.0000
+ 46 C      6.1565     6.0000    -0.1565     4.2703     4.2703     0.0000
+ 47 C      5.8327     6.0000     0.1673     3.4135     3.4135     0.0000
+ 48 C      6.1752     6.0000    -0.1752     4.1687     4.1687     0.0000
+ 49 O      8.4449     8.0000    -0.4449     2.0365     2.0365     0.0000
+ 50 N      7.1926     7.0000    -0.1926     3.0114     3.0114    -0.0000
+ 51 C      6.0478     6.0000    -0.0478     3.9198     3.9198    -0.0000
+ 52 N      6.5215     7.0000     0.4785     3.4173     3.4173    -0.0000
+ 53 O      8.7304     8.0000    -0.7304     1.6501     1.6501    -0.0000
+ 54 O      8.7418     8.0000    -0.7418     1.6358     1.6358    -0.0000
+ 55 H      0.8350     1.0000     0.1650     0.9478     0.9478     0.0000
+ 56 H      0.8214     1.0000     0.1786     0.9451     0.9451     0.0000
+ 57 H      0.8246     1.0000     0.1754     0.9469     0.9469    -0.0000
+ 58 H      0.6604     1.0000     0.3396     0.8894     0.8894     0.0000
+ 59 H      0.8210     1.0000     0.1790     0.9574     0.9574     0.0000
+ 60 H      0.7894     1.0000     0.2106     0.9451     0.9451     0.0000
+ 61 H      0.8276     1.0000     0.1724     0.9408     0.9408     0.0000
+ 62 H      0.6894     1.0000     0.3106     0.8958     0.8958     0.0000
+ 63 H      0.6898     1.0000     0.3102     0.9077     0.9077     0.0000
+ 64 H      0.6843     1.0000     0.3157     0.9022     0.9022    -0.0000
+ 65 H      0.8306     1.0000     0.1694     0.9498     0.9498    -0.0000
+ 66 H      0.8252     1.0000     0.1748     0.9648     0.9648     0.0000
+ 67 O      8.4962     8.0000    -0.4962     1.6630     1.6630     0.0000
+ 68 H      0.6458     1.0000     0.3542     0.8796     0.8796     0.0000
+
+  Mayer bond orders larger than 0.100000
+B(  0-P ,  2-O ) :   0.7964 B(  0-P , 20-O ) :   1.7404 B(  0-P , 21-O ) :   1.8312 
+B(  0-P , 67-O ) :   1.0058 B(  1-C ,  2-O ) :   0.9417 B(  1-C ,  3-C ) :   0.9899 
+B(  1-C , 22-H ) :   0.9443 B(  1-C , 32-H ) :   0.9574 B(  2-O ,  3-C ) :  -0.1070 
+B(  2-O ,  7-C ) :   0.1051 B(  2-O , 21-O ) :  -0.1090 B(  3-C ,  4-O ) :   0.8527 
+B(  3-C ,  5-C ) :   0.8414 B(  3-C , 23-H ) :   0.9148 B(  4-O ,  8-C ) :   0.9886 
+B(  5-C ,  6-O ) :   0.8389 B(  5-C ,  7-C ) :   0.7814 B(  5-C , 24-H ) :   0.9798 
+B(  6-O , 33-P ) :   0.7698 B(  6-O , 53-O ) :  -0.1067 B(  7-C ,  8-C ) :   0.8565 
+B(  7-C , 25-H ) :   0.9312 B(  7-C , 26-H ) :   0.9913 B(  8-C , 19-N ) :   0.9683 
+B(  8-C , 27-H ) :   0.9248 B(  9-N , 10-C ) :   1.1784 B(  9-N , 15-C ) :   0.9696 
+B(  9-N , 28-H ) :   0.8938 B( 10-C , 11-N ) :   1.1886 B( 10-C , 12-N ) :   1.5670 
+B( 11-N , 29-H ) :   0.8838 B( 11-N , 30-H ) :   0.8912 B( 12-N , 13-C ) :   1.1509 
+B( 13-C , 14-C ) :   1.4222 B( 13-C , 18-C ) :   0.1010 B( 13-C , 19-N ) :   1.2541 
+B( 14-C , 15-C ) :   0.9263 B( 14-C , 16-O ) :  -0.1198 B( 14-C , 17-N ) :   1.1973 
+B( 15-C , 16-O ) :   2.0925 B( 17-N , 18-C ) :   1.6479 B( 18-C , 19-N ) :   1.0825 
+B( 18-C , 31-H ) :   0.9355 B( 33-P , 35-O ) :   0.8884 B( 33-P , 53-O ) :   1.8729 
+B( 33-P , 54-O ) :   1.7694 B( 34-C , 35-O ) :   0.9117 B( 34-C , 36-C ) :   0.9961 
+B( 34-C , 55-H ) :   0.9435 B( 34-C , 65-H ) :   0.9526 B( 36-C , 37-O ) :   0.8502 
+B( 36-C , 38-C ) :   0.8612 B( 36-C , 56-H ) :   0.9194 B( 37-O , 41-C ) :   1.0020 
+B( 38-C , 39-O ) :   0.9593 B( 38-C , 40-C ) :   0.8292 B( 38-C , 57-H ) :   0.9898 
+B( 39-O , 58-H ) :   0.8780 B( 40-C , 41-C ) :   0.8824 B( 40-C , 59-H ) :   0.9339 
+B( 40-C , 60-H ) :   0.9854 B( 41-C , 52-N ) :   0.9318 B( 41-C , 61-H ) :   0.9253 
+B( 42-N , 43-C ) :   1.1805 B( 42-N , 48-C ) :   0.9715 B( 42-N , 62-H ) :   0.8920 
+B( 43-C , 44-N ) :   1.2248 B( 43-C , 45-N ) :   1.5644 B( 44-N , 63-H ) :   0.8842 
+B( 44-N , 64-H ) :   0.8893 B( 45-N , 46-C ) :   1.1771 B( 46-C , 47-C ) :   1.3847 
+B( 46-C , 52-N ) :   1.2594 B( 47-C , 48-C ) :   0.9070 B( 47-C , 49-O ) :  -0.1349 
+B( 47-C , 50-N ) :   1.1876 B( 48-C , 49-O ) :   2.0784 B( 50-N , 51-C ) :   1.5996 
+B( 51-C , 52-N ) :   1.1305 B( 51-C , 66-H ) :   0.9206 B( 67-O , 68-H ) :   0.8630 
+
+
+-------
+TIMINGS
+-------
+
+Total SCF time: 0 days 0 hours 2 min 1 sec 
+
+Total time                  ....     121.087 sec
+Sum of individual times     ....     116.210 sec  ( 96.0%)
+
+SCF preparation             ....       1.450 sec  (  1.2%)
+Fock matrix formation       ....     107.636 sec  ( 88.9%)
+  Startup                   ....       0.149 sec  (  0.1% of F)
+  Split-RI-J                ....      21.483 sec  ( 20.0% of F)
+  XC integration            ....      48.050 sec  ( 44.6% of F)
+    Basis function eval.    ....       6.972 sec  ( 14.5% of XC)
+    Density eval.           ....      20.319 sec  ( 42.3% of XC)
+    XC-Functional eval.     ....       1.611 sec  (  3.4% of XC)
+    XC-Potential eval.      ....      16.513 sec  ( 34.4% of XC)
+  CPCM terms                ....      41.936 sec  ( 39.0% of F)
+Diagonalization             ....       0.000 sec  (  0.0%)
+Density matrix formation    ....       0.790 sec  (  0.7%)
+Total Energy calculation    ....       0.346 sec  (  0.3%)
+Population analysis         ....       0.219 sec  (  0.2%)
+Orbital Transformation      ....       0.680 sec  (  0.6%)
+Orbital Orthonormalization  ....       0.000 sec  (  0.0%)
+DIIS solution               ....       2.960 sec  (  2.4%)
+SOSCF solution              ....       2.129 sec  (  1.8%)
+Finished LeanSCF after 121.5 sec
+
+Maximum memory used throughout the entire LEANSCF-calculation: 152.4 MB
+[1793283816.656270] [cff010:4135215:0]           mpool.c:54   UCX  WARN  object 0x5501300 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656288] [cff010:4135215:0]           mpool.c:54   UCX  WARN  object 0x55014c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656296] [cff010:4135215:0]           mpool.c:54   UCX  WARN  object 0x5501680 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656302] [cff010:4135215:0]           mpool.c:54   UCX  WARN  object 0x5501840 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656307] [cff010:4135215:0]           mpool.c:54   UCX  WARN  object 0x5501a00 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656313] [cff010:4135215:0]           mpool.c:54   UCX  WARN  object 0x5501bc0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656319] [cff010:4135215:0]           mpool.c:54   UCX  WARN  object 0x5501d80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656326] [cff010:4135215:0]           mpool.c:54   UCX  WARN  object 0x5501f40 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656380] [cff010:4135208:0]           mpool.c:54   UCX  WARN  object 0x5503d00 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656395] [cff010:4135208:0]           mpool.c:54   UCX  WARN  object 0x5503ec0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656403] [cff010:4135208:0]           mpool.c:54   UCX  WARN  object 0x5504240 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656401] [cff010:4135213:0]           mpool.c:54   UCX  WARN  object 0x5501300 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656416] [cff010:4135213:0]           mpool.c:54   UCX  WARN  object 0x55014c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656409] [cff010:4135208:0]           mpool.c:54   UCX  WARN  object 0x5504cc0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656414] [cff010:4135208:0]           mpool.c:54   UCX  WARN  object 0x5505040 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656423] [cff010:4135213:0]           mpool.c:54   UCX  WARN  object 0x5501680 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656420] [cff010:4135208:0]           mpool.c:54   UCX  WARN  object 0x5505900 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656426] [cff010:4135208:0]           mpool.c:54   UCX  WARN  object 0x5505ac0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656429] [cff010:4135213:0]           mpool.c:54   UCX  WARN  object 0x5501840 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656436] [cff010:4135213:0]           mpool.c:54   UCX  WARN  object 0x5501a00 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656441] [cff010:4135213:0]           mpool.c:54   UCX  WARN  object 0x5501bc0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656447] [cff010:4135213:0]           mpool.c:54   UCX  WARN  object 0x5501d80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656453] [cff010:4135213:0]           mpool.c:54   UCX  WARN  object 0x5501f40 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656509] [cff010:4135212:0]           mpool.c:54   UCX  WARN  object 0x5501680 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283816.656524] [cff010:4135212:0]           mpool.c:54   UCX  WARN  object 0x5501840 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283816.656531] [cff010:4135212:0]           mpool.c:54   UCX  WARN  object 0x5501a00 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283816.656538] [cff010:4135212:0]           mpool.c:54   UCX  WARN  object 0x5501bc0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283816.656544] [cff010:4135212:0]           mpool.c:54   UCX  WARN  object 0x5501d80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283816.656549] [cff010:4135212:0]           mpool.c:54   UCX  WARN  object 0x5501f40 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283816.656555] [cff010:4135212:0]           mpool.c:54   UCX  WARN  object 0x5502100 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283816.656561] [cff010:4135212:0]           mpool.c:54   UCX  WARN  object 0x55022c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 17408 rendezvous copy from mapped remote memory xpmem/memory 850 was not returned to mpool ucp_requests
+[1793283816.656567] [cff010:4135212:0]           mpool.c:54   UCX  WARN  object 0x5502480 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283816.656573] [cff010:4135212:0]           mpool.c:54   UCX  WARN  object 0x5502640 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 130560 rendezvous copy from mapped remote memory xpmem/memory 13 was not returned to mpool ucp_requests
+[1793283816.656606] [cff010:4135209:0]           mpool.c:54   UCX  WARN  object 0x5501680 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656620] [cff010:4135209:0]           mpool.c:54   UCX  WARN  object 0x5501840 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656628] [cff010:4135209:0]           mpool.c:54   UCX  WARN  object 0x5501a00 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656598] [cff010:4135210:0]           mpool.c:54   UCX  WARN  object 0x5501680 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656612] [cff010:4135210:0]           mpool.c:54   UCX  WARN  object 0x5501840 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656619] [cff010:4135210:0]           mpool.c:54   UCX  WARN  object 0x5501a00 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656625] [cff010:4135210:0]           mpool.c:54   UCX  WARN  object 0x5501bc0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656631] [cff010:4135210:0]           mpool.c:54   UCX  WARN  object 0x5501d80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656637] [cff010:4135210:0]           mpool.c:54   UCX  WARN  object 0x5501f40 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656634] [cff010:4135209:0]           mpool.c:54   UCX  WARN  object 0x5501bc0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656640] [cff010:4135209:0]           mpool.c:54   UCX  WARN  object 0x5501d80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656642] [cff010:4135210:0]           mpool.c:54   UCX  WARN  object 0x5502100 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656646] [cff010:4135209:0]           mpool.c:54   UCX  WARN  object 0x5501f40 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656652] [cff010:4135209:0]           mpool.c:54   UCX  WARN  object 0x5502100 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656658] [cff010:4135209:0]           mpool.c:54   UCX  WARN  object 0x55022c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656664] [cff010:4135209:0]           mpool.c:54   UCX  WARN  object 0x5502480 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 143872 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656642] [cff010:4135211:0]           mpool.c:54   UCX  WARN  object 0x5501680 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656656] [cff010:4135211:0]           mpool.c:54   UCX  WARN  object 0x5501840 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656664] [cff010:4135211:0]           mpool.c:54   UCX  WARN  object 0x5501a00 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656670] [cff010:4135211:0]           mpool.c:54   UCX  WARN  object 0x5501bc0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656676] [cff010:4135211:0]           mpool.c:54   UCX  WARN  object 0x5501d80 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656648] [cff010:4135210:0]           mpool.c:54   UCX  WARN  object 0x55022c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656655] [cff010:4135210:0]           mpool.c:54   UCX  WARN  object 0x5502480 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 139264 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656681] [cff010:4135211:0]           mpool.c:54   UCX  WARN  object 0x5501f40 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656687] [cff010:4135211:0]           mpool.c:54   UCX  WARN  object 0x5502100 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656693] [cff010:4135211:0]           mpool.c:54   UCX  WARN  object 0x55022c0 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 17984 rendezvous copy from mapped remote memory xpmem/memory 863 was not returned to mpool ucp_requests
+[1793283816.656699] [cff010:4135211:0]           mpool.c:54   UCX  WARN  object 0x5502480 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+[1793283816.656704] [cff010:4135211:0]           mpool.c:54   UCX  WARN  object 0x5502640 {{cpml|proto|cb|init|rk_use} tag_send from host memory length 134880 rendezvous copy from mapped remote memory xpmem/memory 14 was not returned to mpool ucp_requests
+
+
+-------------------------------------------------------------------------------
+                          DFT DISPERSION CORRECTION                            
+                                                                               
+                                DFTD4 V3.4.0                                   
+-------------------------------------------------------------------------------
+The R2SCAN3C composite method is recognized
+Using three-body term ABC
+Active option DFTDOPT                   ...         5   
+
+-------------------------   ----------------
+Dispersion correction           -0.042483552
+-------------------------   ----------------
+
+------------------   -----------------
+gCP correction             0.093256124
+------------------   -----------------
+
+-------------------------   --------------------
+FINAL SINGLE POINT ENERGY     -2985.015646392599
+-------------------------   --------------------
+
+
+
+           ************************************************************
+           *        Program running with 8 parallel MPI-processes     *
+           *              working on a common directory               *
+           ************************************************************
+
+------------------------------------------------------------------------------
+                              ORCA PROPERTY CALCULATIONS
+------------------------------------------------------------------------------
+
+GBWName                                 ... cp_Protein_vs_DNA_B_own_r2scan3c.gbw
+Number of atoms                         ...     69
+Number of basis functions               ...   1106
+Max core memory                         ...   2500 MB
+
+Electric properties:
+Dipole moment                           ... YES
+Quadrupole moment                       ...  NO
+Static polarizability (Dipole/Dipole)   ...  NO
+Static polarizability (Dipole/Quad.)    ...  NO
+Static polarizability (Quad./Quad.)     ...  NO
+Static polarizability (Velocity)        ...  NO
+Static hyperpolarizability              ...  NO
+
+Atomic electric properties:
+Dipole moment                           ...  NO
+Quadrupole moment                       ...  NO
+Static polarizability                   ...  NO
+
+Choice of electric origin               ... Center of mass
+Position of electric origin             ...   -13.067098    16.143939    38.816408
+
+General magnetic properties:
+Magnetizability                         ...  NO
+
+EPR properties:
+g-Tensor (aka g-matrix)                 ...  NO
+Zero-Field splitting spin-orbit         ...  NO
+Zero-field splitting spin-spin          ...  NO
+Hyperfine couplings                     ...  NO (   0 nuclei)
+Quadrupole couplings                    ...  NO (   0 nuclei)
+Contact density                         ...  NO (   0 nuclei)
+
+NMR properties:
+Chemical shifts                         ...  NO (   0 nuclei)
+Spin-rotation constants                 ...  NO (   0 nuclei)
+Spin-spin couplings                     ...  NO (   0 nuclei,    0 pairs)
+
+Choice of magnetic origin               ... GIAO
+Position of magnetic origin             ...     0.000000     0.000000     0.000000
+
+Properties with geometric perturbations:
+SCF Hessian                             ...  NO
+IR spectrum                             ...  NO
+VCD spectrum                            ...  NO
+X-ray spectroscopy properties:
+SCF XES/XAS/RIXS spectra                ...  NO
+
+SCF SOC stabilization energy            ...  NO
+Diagonal Born-Oppenheimer correction    ...  NO
+
+-------------
+DIPOLE MOMENT
+-------------
+
+Method             : SCF
+Type of density    : Electron Density
+Multiplicity       :   1
+Irrep              :   0
+Energy             : -2985.0664189643930513 Eh
+Basis              : AO
+                                X                 Y                 Z
+Electronic contribution:    -14.899794207      -4.496915913       4.765854035
+Nuclear contribution   :     29.064449453     -12.851015154      -6.036391565
+                        -----------------------------------------
+Total Dipole Moment    :     14.164655245     -17.347931067      -1.270537530
+                        -----------------------------------------
+Magnitude (a.u.)       :     22.432174129
+Magnitude (Debye)      :     57.018055336
+
+
+
+--------------------
+Rotational spectrum 
+--------------------
+ 
+Rotational constants in cm-1:             0.002826             0.001795             0.001217 
+Rotational constants in MHz :            84.717181            53.805230            36.477375 
+
+Dipole components along the rotational axes: 
+x,y,z [a.u.] :   -21.218053    -0.207397     7.276927 
+x,y,z [Debye]:   -53.932004    -0.527161    18.496478 
+
+ 
+
+Dipole moment calculation done in   0.0 sec 
+
+Maximum memory used throughout the entire PROP-calculation: 128.8 MB
+
+--------------------------------
+SUGGESTED CITATIONS FOR THIS RUN
+--------------------------------
+
+Below you find a list of papers that are relevant to this ORCA run
+We neither can nor want to force you to cite these papers, but we appreciate if you do
+You receive ORCA, which is the product of decades of hard work by many enthusiastic individuals, for free
+The only thing we kindly ask in return is that you cite our papers,
+We deeply appreciate it, if you show your appreciation for ORCA by not just citing the generic ORCA reference.
+
+Please note that relegating all ORCA citations to the supporting information does *not* help us.
+SI sections are not indexed - citations you put there will not count into any citation statistics
+But we need these citations in order to attract the funding resources that allow us to do what we are doing
+
+Therefore, if you are a happy ORCA user, please consider citing a few of the papers listed below in the main body of your paper
+
+In addition to the list printed below, the program has created the file cp_Protein_vs_DNA_B_own_r2scan3c.bibtex that contains the list in bibtex format
+You can import this file easily into all common literature databanks and citation aid programs
+
+It goes without saying that in many instances, there are alternative algorithms to achieve similar
+results as the ones you have gotten from ORCA. It is, of course, also the case that in some instances
+ORCA just re-implements algorithms worked out by others. We are fully aware of that and we are also
+fully appreciative of our colleagues work. Hence this citation list should not be read as indicating
+that the listed papers, which are focused on our own work, are the only ones worth citing. It simply
+meant to make it easier for users to cite ORCA specific papers. It is not a substitute for doing your
+own literature research and citing the relevant literature in a scientifically appropriate manner.
+
+List of essential papers. We consider these as the minimum necessary citations
+
+  1. Grimme, S.; Hansen, A.; Ehlert, S.; Mewes, J.
+     r2SCAN-3c: A 'Swiss army knife' composite electronic-structure method
+     J. Chem. Phys. 2021 154 , 064103
+     doi.org/10.1063/5.0040021
+  2. Neese, F.
+     Software update: the ORCA program system, version 6.0
+     WIRES Comput. Molec. Sci. 2025 15(1), e70019
+     doi.org/10.1002/wcms.70019
+
+List of papers to cite with high priority. The work reported in these papers was absolutely
+necessary for this run to complete.
+Our perspective: the developers of density functionals and basis sets usually get cited in chemistry papers
+Good! But without the algorithms to do something with them, the functionals or basis sets would not do anything.
+Hence, in our opinion, the algorithm design and method developments papers are equally worthy of getting cited
+
+  1. Neese, F.
+     An improvement of the resolution of the identity approximation for the formation of the Coulomb matrix
+     J. Comp. Chem. 2003 24(14), 1740-1747
+     doi.org/10.1002/jcc.10318
+  2. Caldeweyher, E.; Bannwarth, C.; Grimme, S.
+     Extension of the D3 dispersion coefficient model
+     J. Chem. Phys. 2017 147 , 034112
+     doi.org/10.1063/1.4993215
+  3. Lehtola, S.; Steigemann, C.; Oliveira, M.; Marques, M.
+     Recent developments in Libxc - A comprehensive library of functionals for density functional theory
+     Software X 2018 7 , 
+     doi.org/10.1016/j.softx.2017.11.002
+  4. Caldeweyher, E.; Ehlert, S.; Hansen, A.; Neugebauer, H.; Spicher, S.; Bannwarth, C.; Grimme, S.
+     A generally applicable atomic-charge dependent London dispersion correction
+     J. Chem. Phys. 2019 150 , 154122
+     doi.org/10.1063/1.5090222
+  5. Garcia-Rates, M.; Neese, F.
+     Effect of the Solute Cavity on the Solvation Energy and its Derivatives within the Framework of the Gaussian Charge Scheme
+     J. Comput. Chem. 2020 41 , 922-939
+     doi.org/10.1002/jcc.26139
+  6. Neese, F.
+     The SHARK Integral Generation and Digestion System
+     J. Comp. Chem. 2022 44(3), 381
+     doi.org/10.1002/jcc.26942
+
+List of suggested additional citations. These are papers that are important in the 'surrounding' of 
+of this run, or papers that preceded the highly important papers. If you like your results we are grateful for a citation.
+
+  1. Neese, F.
+     The ORCA program system
+     WIRES Comput. Molec. Sci. 2012 2(1), 73-78
+     doi.org/10.1002/wcms.81
+  2. Neese, F.
+     Software update: the ORCA program system, version 4.0
+     WIRES Comput. Molec. Sci. 2018 8(1), 1-6
+     doi.org/10.1002/wcms.1327
+  3. Neese, F.; Wennmohs, F.; Becker, U.; Riplinger, C.
+     The ORCA quantum chemistry program package
+     J. Chem. Phys. 2020 152(22), 224108
+     doi.org/10.1063/5.0004608
+  4. Neese, F.
+     Software update: The ORCA program system—Version 5.0
+     WIRES Comput. Molec. Sci. 2022 12(1), e1606
+     doi.org/10.1002/wcms.1606
+
+List of optional additional citations
+
+  1. Neese, F.
+     Approximate second-order SCF convergence for spin unrestricted wavefunctions
+     Chem. Phys. Lett. 2000 325(1-3), 93-98
+     doi.org/10.1016/s0009-2614(00)00662-x
+
+Timings for individual modules:
+
+Sum of individual times          ...      129.735 sec (=   2.162 min)
+Startup calculation              ...        3.836 sec (=   0.064 min)   3.0 %
+SCF iterations                   ...      125.237 sec (=   2.087 min)  96.5 %
+Property calculations            ...        0.663 sec (=   0.011 min)   0.5 %
+                             ****ORCA TERMINATED NORMALLY****
+TOTAL RUN TIME: 0 days 0 hours 2 minutes 10 seconds 215 msec
