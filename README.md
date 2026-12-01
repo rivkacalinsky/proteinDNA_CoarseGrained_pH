@@ -1,6 +1,59 @@
-# HisDNAcode
+<p align="center">
+  <img src="images/protein_DNA_Hisswitch.png" alt="Histidine protonation switch upon protein–DNA binding: neutral His⁰ in the free protein becomes charged His⁺ at the DNA interface" width="850">
+</p>
+
+<h1 align="center">HisDNAcode</h1>
+
+<p align="center">
+  <b>Coarse-grained protein–DNA simulations with pH-dependent histidine protonation switching</b>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/python-3.10-3776AB?logo=python&logoColor=white" alt="Python 3.10">
+  <img src="https://img.shields.io/badge/OpenMM-8.0.0-0B7FAB" alt="OpenMM 8.0.0">
+  <img src="https://img.shields.io/badge/platform-OpenCL-ED1C24" alt="OpenCL">
+  <img src="https://img.shields.io/badge/QM-ORCA-8A2BE2" alt="ORCA">
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License">
+</p>
+
+<p align="center">
+  <a href="#overview">Overview</a> •
+  <a href="#the-his-switch-in-action">His switch in action</a> •
+  <a href="#install-the-environment">Install</a> •
+  <a href="#configure-and-run">Run</a> •
+  <a href="#quantum-mechanical-qm-calculations">QM</a> •
+  <a href="#supporting-datasets">Datasets</a> •
+  <a href="#license">License</a>
+</p>
+
+---
+
+## Overview
 
 This repository runs a coarse-grained protein–DNA simulation using OpenMM and the local `openCG` modules.
+
+Histidine can switch between a neutral (**His⁰**) and a protonated (**His⁺**) state near physiological pH. HisDNAcode samples these transitions during the simulation, so the charge of each histidine responds to pH and to its local protein–DNA environment.
+
+- 🧬 **Coarse-grained protein + DNA:** structure-based protein model with native protein–DNA contacts taken from a bound crystal structure.
+- ⚡ **Histidine protonation switching:** Monte Carlo His⁰ ↔ His⁺ moves with Metropolis acceptance at a chosen pH.
+- 🔬 **QM-informed contacts:** specific His–DNA contact energies based on quantum-mechanical calculations.
+- 📊 **Supporting data:** experimental PWM analysis and a structural survey of His–DNA contacts.
+
+### How the model works
+
+<p align="center">
+  <img src="images/illustrationCG.png" alt="Model overview: structure-based protein model, QM-derived specific His–DNA contacts, and the Monte Carlo histidine protonation scheme" width="650">
+</p>
+
+The protein model combines structure-based bonded terms, excluded volume, native contacts, and Debye–Hückel electrostatics. Protein–DNA interactions combine non-specific electrostatics with specific native contacts, and the contact strength for His⁺ comes from QM energies. Every 1000 steps the simulation attempts a His⁰ ↔ His⁺ switch and accepts or rejects it with the Metropolis criterion, using the energy change plus a pH-dependent term.
+
+## The His switch in action
+
+<p align="center">
+  <img src="images/DNAsearchViaSwitch.gif" alt="Animation: a protein with neutral His⁰ searches DNA quickly, while a sticky His⁺ protein searches slowly" width="750">
+</p>
+
+<p align="center"><i>A protein with neutral His⁰ slides along DNA and searches efficiently. The charged His⁺ protein is "sticky" and searches more slowly.</i></p>
 
 ## Requirements
 
@@ -80,7 +133,7 @@ You can account for this `-0.8` shift in **one of two ways** (**do not apply bot
 
 2. **During post-processing — when simulations were run with the default `pKaBase = 6.3`:**
    In `openCG/utils/charging_by_pKa.py`, the Monte Carlo transition energy depends on `pH - pKaRef`. Because `pH_real - (6.3 - 0.8) = (pH_real + 0.8) - 6.3`, a simulation run at nominal `pH_sim` with `pKaRef = 6.3` is equivalent to `pH_real = pH_sim - 0.8`.
-   Accordingly, the analysis should read the raw `charges_pH<pH>.csv` files and apply `PH_CORRECTION = -0.8` to the pH axis (`corrected_pHs = [pH + PH_CORRECTION for pH in pHs]`) before fitting the titration curves and extracting $\mathrm{p}K_a$ values. Note that this post-hoc shift applies `-0.8` uniformly to all His residues in the output CSV (even if they are not necssarily buried by DNA).
+   Accordingly, the analysis should read the raw `charges_pH<pH>.csv` files and apply `PH_CORRECTION = -0.8` to the pH axis (`corrected_pHs = [pH + PH_CORRECTION for pH in pHs]`) before fitting the titration curves and extracting $\mathrm{p}K_a$ values. Note that this post-hoc shift applies `-0.8` uniformly to all His residues in the output CSV (even if they are not necessarily buried by DNA).
 
 ## Quantum-mechanical (QM) calculations
 
@@ -93,6 +146,20 @@ The `QM_calculations/` directory provides representative ORCA input (`.inp`) and
 
 These files provide representative QM calculations for evaluating the local energetic contributions of histidine-DNA contacts and their dependence on protonation state and interaction distance.
 
+## Supporting datasets
+
+### PWM_completed_138_mutations.csv
+
+Located at `data/experimental/PWM_completed_138_mutations.csv`.
+
+Experimental position weight matrix (PWM) analysis of DNA sequence preferences at structurally identified protein-DNA contact sites, analyzed from [UniProbe](https://thebrain.bwh.harvard.edu/uniprobe/). The dataset contains 138 nucleotide substitutions, including protein and DNA residue identities, contact distances, PWM positions, nucleotide probabilities, and log₂ probability ratios quantifying the loss of sequence preference upon base substitution.
+
+### His_DNA_contacts.csv
+
+Located at `data/structural_predictions/His_DNA_contacts_from_877_nonred_structures.csv`.
+
+Structural analysis of His-DNA contacts across 877 nonredundant protein-DNA complexes. The dataset contains 1,145 atom-level contacts within 3.5 Å, including PDB identifiers, His and DNA residue identities, donor-acceptor atom identities and distances, contact classification (base or phosphate), and protein-DNA interface net charge densities. This dataset supports the analysis of His-DNA contact prevalence and distance-dependent protonation predictions.
+
 ## License
 
 This repository is licensed under the MIT License. See the `LICENSE` file for details.
@@ -100,4 +167,4 @@ This repository is licensed under the MIT License. See the `LICENSE` file for de
 Portions of the code in `openCG/` were adapted from the following projects and are distributed under their respective MIT Licenses:
 
 - [OpenABC](https://github.com/ZhangGroup-MITChemistry/OpenABC) — see `openCG/LICENSE-OpenABC`.
-- [Open3SPN2](https://https://github.com/cabb99/open3spn2) (3SPN.2c coarse-grained DNA model) — see `open3spn2/LICENSE.txt`.
+- [Open3SPN2](https://github.com/cabb99/open3spn2) (3SPN.2c coarse-grained DNA model) — see `open3spn2/LICENSE.txt`.
